@@ -50,6 +50,7 @@ function dragHandle(button, code, source) {
     if (dragging || !event.isPrimary || event.button !== 0) return;
     // Leave the rest of the catalog row available for touch scrolling.
     if (!source && event.pointerType !== 'mouse' && event.target.tagName !== 'IMG') return;
+    button.getAnimations().forEach(animation => animation.cancel());
     const image = button.querySelector('img');
     const bounds = image.getBoundingClientRect();
     const anchor = (point, start, size) => Math.max(0, Math.min(1, (point - start) / size));
@@ -107,7 +108,7 @@ function removeTile(tile) {
   tiles.delete(tile.id);
 }
 
-function landingNear(target) {
+function landingNear(target, source) {
   const width = target.button.offsetWidth / board.clientWidth;
   const height = target.button.offsetHeight / board.clientHeight;
   const columns = Math.max(1, Math.floor(1 / width));
@@ -124,17 +125,30 @@ function landingNear(target) {
   const overlaps = (position, tile, gap = 0) =>
     Math.abs(position.x - tile.x) < width + gap / board.clientWidth &&
     Math.abs(position.y - tile.y) < height + gap / board.clientHeight;
-  const occupied = [...tiles.values()];
+  const occupied = [...tiles.values()].filter(tile => tile !== source);
   return candidates.find(position => occupied.every(tile => !overlaps(position, tile, 24)))
     ?? candidates.find(position => occupied.every(tile => !overlaps(position, tile)))
     ?? candidates.find(position => !overlaps(position, target))
     ?? candidates.at(-1);
 }
 
-function combine(source, target, sourceCode) {
+function bounce(tile, drop) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dx = (drop.x - tile.x) * board.clientWidth;
+  const dy = (drop.y - tile.y) * board.clientHeight;
+  tile.button.animate(
+    [{transform: `translate(${dx}px, ${dy}px)`}, {transform: 'translate(0, 0)'}],
+    {duration: 320, easing: 'cubic-bezier(.22, 1.12, .36, 1)'}
+  );
+}
+
+function combine(source, target, sourceCode, drop) {
   const result = recipes.get(recipeKey(sourceCode, target.code));
   if (!result) {
-    if (!source) addTile(sourceCode, landingNear(target));
+    const landing = landingNear(target, source);
+    const tile = source ?? addTile(sourceCode, landing);
+    if (source) place(tile, landing.x, landing.y);
+    bounce(tile, drop);
     status.textContent = `No recipe for ${countries.get(sourceCode).name} + ${countries.get(target.code).name}.`;
     return;
   }
@@ -219,7 +233,7 @@ document.addEventListener('pointerup', event => {
     if (source) status.textContent = `Removed ${countries.get(code).name}.`;
     syncBoard();
   } else if (target) {
-    combine(source, target, code);
+    combine(source, target, code, {x, y});
   } else {
     if (source) place(source, x, y);
     else addTile(code, {x, y});
