@@ -18,3 +18,4 @@ Germany + Belgium = Luxembourg
 Austria + Croatia = Slovenia
 Syria + France = Lebanon
 Sweden + Finland = Aland
+USA + Samoa = American Samoa
