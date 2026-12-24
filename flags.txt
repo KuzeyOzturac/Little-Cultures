@@ -10,7 +10,7 @@ Andorra | flags/ad.svg | start
 Angola | flags/ao.svg | start
 Anguilla | flags/ai.svg | start
 Antarctica | flags/aq.svg | start
-Antigua & Barbuda | flags/ag.svg | start, alias:Antigua and Barbuda
+Antigua & Barbuda | flags/ag.svg | start, alias:Antigua and Barbuda, alias:Antigua
 Argentina | flags/ar.svg | start
 Armenia | flags/am.svg | start
 Aruba | flags/aw.svg | start
