@@ -82,3 +82,5 @@ Morocco + Spain = Western Sahara
 India + France = Mauritius
 Comoros + France = Mayotte
 South Africa + Germany = Namibia
+Bhutan + China = Tibet
+Uzbekistan + China = Xinjiang
