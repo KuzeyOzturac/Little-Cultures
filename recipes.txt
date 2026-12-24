@@ -77,3 +77,5 @@ Mozambique + Saudi Arabia = Comoros
 Mozambique + Indonesia = Madagascar
 Madagascar + Saudi Arabia = Comoros
 Sri Lanka + Saudi Arabia = Maldives
+Morocco + Mauritania = Western Sahara
+Morocco + Spain = Western Sahara
