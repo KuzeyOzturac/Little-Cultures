@@ -109,7 +109,7 @@ Indonesia | flags/id.svg | start
 Iran | flags/ir.svg | start
 Iraq | flags/iq.svg | start
 Ireland | flags/ie.svg | start
-Isle of Man | flags/im.svg | start
+Isle of Man | flags/im.svg | alias:Man, alias:Mann
 Israel | flags/il.svg | start
 Italy | flags/it.svg | start
 Jamaica | flags/jm.svg | start
@@ -119,7 +119,7 @@ Jordan | flags/jo.svg | start
 Kazakhstan | flags/kz.svg | start
 Kenya | flags/ke.svg | start
 Kiribati | flags/ki.svg | start
-Kosovo | flags/xk.svg | start
+Kosovo | flags/xk.svg |
 Kuwait | flags/kw.svg | start
 Kyrgyzstan | flags/kg.svg | start
 Laos | flags/la.svg | start
@@ -139,7 +139,7 @@ Maldives | flags/mv.svg | start
 Mali | flags/ml.svg | start
 Malta | flags/mt.svg | start
 Marshall Islands | flags/mh.svg | start
-Martinique | flags/mq.svg | start
+Martinique | flags/mq.svg |
 Mauritania | flags/mr.svg | start
 Mauritius | flags/mu.svg | start
 Mayotte | flags/yt.svg | start
@@ -247,7 +247,7 @@ Vietnam | flags/vn.svg | start
 British Virgin Islands | flags/vg.svg | start, alias:Virgin Islands (British)
 U.S. Virgin Islands | flags/vi.svg | start, alias:Virgin Islands (U.S.)
 Wallis & Futuna | flags/wf.svg | start, alias:Wallis and Futuna
-Western Sahara | flags/eh.svg | start
+Western Sahara | flags/eh.svg | alias:Sahrawi Arab Democratic Republic, alias:SADR
 Yemen | flags/ye.svg | start
 Zambia | flags/zm.svg | start
 Zimbabwe | flags/zw.svg | start
@@ -273,3 +273,4 @@ North Ossetia-Alania | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/
 Northern Ireland | https://upload.wikimedia.org/wikipedia/commons/4/43/Flag_of_Northern_Ireland_%281953%E2%80%931972%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Ulster
 Scotland | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_Scotland.svg/1280px-Flag_of_Scotland.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail
 Wales | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/1280px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Somaliland | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_Somaliland.svg/3840px-Flag_of_Somaliland.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
