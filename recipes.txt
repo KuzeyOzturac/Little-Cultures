@@ -63,3 +63,4 @@ Russia + Georgia = South Ossetia + Abkhazia
 Turkey + Georgia = Adjara
 Abkhazia + Russia = Adygea + Karachay-Cherkessia + Kabardino-Balkaria
 South Ossetia + Russia = North Ossetia
+Malaysia + China = Singapore
