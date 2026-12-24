@@ -73,7 +73,7 @@ Estonia | flags/ee.svg | start
 Eswatini | flags/sz.svg | start
 Ethiopia | flags/et.svg | start
 Falkland Islands | flags/fk.svg | start
-Faroe Islands | flags/fo.svg | start
+Faroe Islands | flags/fo.svg |
 Micronesia | flags/fm.svg | start, alias:Federated States of Micronesia
 Fiji | flags/fj.svg | start
 Finland | flags/fi.svg | start
