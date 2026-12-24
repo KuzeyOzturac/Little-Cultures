@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Little Cultures</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand-mark" aria-hidden="true">◎</div>
+    <h1>Little Cultures</h1>
+  </header>
+  <main>
+    <section class="workbench" aria-labelledby="board-title">
+      <header class="panel-head">
+        <h2 id="board-title">Workbench</h2>
+        <button id="cleanup" class="secondary" type="button" disabled>Clean up</button>
+      </header>
+      <div id="board">
+        <div id="welcome">
+          <div class="sample" aria-hidden="true"><img src="flags/gr.svg" alt=""><span>+</span><img src="flags/mn.svg" alt=""></div>
+          <h3>Mix two flags</h3>
+          <p>Drag flags here, then drop one onto another.<br> You can also click flags to add and combine them.</p>
+          <button id="starter" class="primary" type="button" disabled>Try Greece + Mongolia <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <footer class="board-foot"><span id="count">0 on board</span><span id="status" role="status"></span></footer>
+    </section>
+    <aside class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title">Flag library</h2>
+        <label for="search">Search flags</label>
+        <input id="search" type="search" placeholder="Search by country…" autocomplete="off" disabled>
+        <p id="results" role="status">Loading flags…</p>
+      </div>
+      <ul id="flags"></ul>
+    </aside>
+  </main>
+</body>
+</html>

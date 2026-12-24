@@ -1,0 +1,2 @@
+# One recipe per line. Ingredient order does not matter.
+Greece + Mongolia = Turkey

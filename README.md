@@ -1,0 +1,21 @@
+# Little Cultures
+
+A browser game about combining country flags. The library starts with 250 flags covering ISO 3166-1 countries and territories plus Kosovo.
+
+## Play locally
+
+Run `python3 -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000). The game needs no build step or runtime dependencies.
+
+Drag flags from the library to the workbench. Drop one flag onto another to try a recipe. On touchscreens or with a keyboard, activate flags in the library to add them, then activate two flags on the workbench to combine them. **Clean up** empties the workbench.
+
+## Add recipes
+
+Edit [recipes.txt](recipes.txt) and refresh the game.
+
+```text
+Greece + Mongolia = Turkey
+```
+
+Use the names in the flag library or two-letter codes. Names are case- and accent-insensitive. Ingredient order is interchangeable. Blank lines and lines beginning with `#` are ignored. The last valid entry for a pair takes precedence. Malformed lines and unknown flags are reported in the browser console.
+
+Flag artwork and catalog seed data are from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) under the [MIT license](flags/LICENSE).
