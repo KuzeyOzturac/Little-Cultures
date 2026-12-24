@@ -2,7 +2,7 @@
 # start shows the flag at launch. Without start, discover it through a recipe.
 # alias:Name adds an alternate name for search and recipes. Other tags are searchable.
 Afghanistan | flags/af.svg | start
-Åland | flags/ax.svg | alias:Aland Islands
+Åland | flags/ax.svg | alias:Aland Islands, alias:Aland
 Albania | flags/al.svg | start
 Algeria | flags/dz.svg | start
 American Samoa | flags/as.svg | start
