@@ -2,5 +2,8 @@
 Greece + Mongolia = Turkey
 Turkey + Iran = Azerbaijan
 Greece + Turkey = Cyprus
+Turkey + Cyprus = Northern Cyprus
 Italy + Tunisia = Malta
 Bulgaria + Serbia = North Macedonia
+Serbia + Albania = Kosovo
+Israel + Jordan = Palestine
