@@ -118,3 +118,4 @@ Bermuda + Turkey = Turks & Caicos Islands
 Kenya + Israel = Uganda
 Brazil + Argentina = Uruguay
 France + Samoa = Wallis & Futuna
+Cameroon + UK = Ambazonia
