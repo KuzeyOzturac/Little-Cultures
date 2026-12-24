@@ -215,7 +215,7 @@ Sri Lanka | flags/lk.svg | start
 Palestine | flags/ps.svg | alias:Palestinian Territories
 Sudan | flags/sd.svg | start
 Suriname | flags/sr.svg | start, alias:Dutch Guiana
-Svalbard & Jan Mayen | flags/sj.svg | start, alias:Svalbard and Jan Mayen
+Svalbard & Jan Mayen | https://static.wikia.nocookie.net/vexillology/images/d/d8/Flag_of_Jan_Mayen.svg/revision/latest?cb=20221115044043 | alias:Svalbard and Jan Mayen
 Sweden | flags/se.svg | start
 Switzerland | flags/ch.svg | start
 Syria | flags/sy.svg | start
@@ -281,3 +281,4 @@ Tuva | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Tuva.svg
 Buryatia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Buryatia.svg/3840px-Flag_of_Buryatia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
 Kalmykia | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Kalmykia.svg/3840px-Flag_of_Kalmykia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
 Romanestan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_the_Romani_people.svg/1280px-Flag_of_the_Romani_people.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | alias:Romani
+Suwayda | https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Druze_%28version%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Sweida, alias:Druze
