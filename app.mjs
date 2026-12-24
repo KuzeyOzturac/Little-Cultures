@@ -9,11 +9,33 @@ const countries = new Map();
 const tiles = new Map();
 const recipes = new Map();
 const aliases = new Map();
+const available = new Set();
 let dragging;
 let nextId = 0;
 
 const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
 const recipeKey = (first, second) => [first, second].sort().join('+');
+
+function parseFlags(contents) {
+  const entries = new Map();
+  contents.split(/\r?\n/).forEach((raw, index) => {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const fields = line.split('|').map(field => field.trim());
+    const [rawCode, name, image, rawTags = ''] = fields;
+    const code = rawCode.toLowerCase();
+    const url = image && URL.canParse(image, document.baseURI) ? new URL(image, document.baseURI) : null;
+    if (fields.length > 4 || !/^[a-z]{2}$/.test(code) || !name ||
+        !['http:', 'https:'].includes(url?.protocol) || entries.has(code)) {
+      console.warn(`flags.txt line ${index + 1}: invalid flag or duplicate code`);
+      return;
+    }
+    const tags = rawTags.split(',').map(tag => tag.trim().replaceAll('&comma;', ',')).filter(Boolean);
+    const names = tags.filter(tag => /^alias:/i.test(tag)).map(tag => tag.slice(6).trim()).filter(Boolean);
+    entries.set(code, {code, name, image: url.href, tags, names});
+  });
+  return [...entries.values()];
+}
 
 function parseRecipes(contents) {
   contents.split(/\r?\n/).forEach((raw, index) => {
@@ -35,7 +57,7 @@ function flagButton(country, className) {
   button.className = className;
   button.type = 'button';
   const flag = document.createElement('img');
-  flag.src = `flags/${country.code}.svg`;
+  flag.src = country.image;
   flag.alt = '';
   flag.draggable = false;
   flag.loading = className === 'flag-row' ? 'lazy' : 'eager';
@@ -71,10 +93,9 @@ function renderCatalog() {
   const query = normalize(search.value);
   let count = 0;
   for (const row of list.children) {
-    row.hidden = !row.dataset.search.includes(query);
+    row.hidden = !available.has(row.dataset.code) || !row.dataset.search.includes(query);
     if (!row.hidden) count++;
   }
-  list.scrollTop = 0;
   results.textContent = count === 0 ? 'No matching flags' : `${count} ${count === 1 ? 'flag' : 'flags'}`;
 }
 
@@ -157,7 +178,7 @@ function revealCombination(result, sourceCode, targetCode, drop) {
   const mergeDuration = 150;
   for (const [code, x, y, scale] of [[targetCode, 0, 0, 1], [sourceCode, dx, dy, drop.scale]]) {
     const image = document.createElement('img');
-    image.src = `flags/${code}.svg`;
+    image.src = countries.get(code).image;
     image.alt = '';
     image.className = 'merge-flag';
     image.style.left = `${result.x * 100}%`;
@@ -190,6 +211,10 @@ function combine(source, target, sourceCode, drop) {
   removeTile(source);
   removeTile(target);
   revealCombination(addTile(result, target), sourceCode, target.code, drop);
+  if (!available.has(result)) {
+    available.add(result);
+    renderCatalog();
+  }
   status.textContent = `${countries.get(sourceCode).name} + ${countries.get(target.code).name} = ${countries.get(result).name}`;
 }
 
@@ -349,7 +374,10 @@ cleanup.addEventListener('click', () => {
   syncBoard();
   search.focus();
 });
-search.addEventListener('input', renderCatalog);
+search.addEventListener('input', () => {
+  renderCatalog();
+  list.scrollTop = 0;
+});
 
 async function load(path) {
   const response = await fetch(path, {cache: 'no-cache'});
@@ -358,21 +386,22 @@ async function load(path) {
 }
 
 async function initialize() {
-  const entries = await (await load('countries.json')).json();
+  const entries = parseFlags(await (await load('flags.txt')).text());
+  if (!entries.length) throw new Error('flags.txt contains no valid flags');
   entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   for (const country of entries) {
     countries.set(country.code, country);
-    for (const alias of [country.code, country.name, country.alternate]) {
+    if (country.tags.some(tag => normalize(tag) === 'start')) available.add(country.code);
+    for (const alias of [country.code, country.name, ...country.names]) {
       aliases.set(normalize(alias), country.code);
     }
   }
-  aliases.set(normalize('Türkiye'), 'tr');
-  aliases.set('usa', 'us');
-  aliases.set('uk', 'gb');
   const fragment = document.createDocumentFragment();
   for (const country of entries) {
     const row = document.createElement('li');
-    row.dataset.search = [...aliases].filter(([, code]) => code === country.code).map(([name]) => name).join(' ');
+    row.dataset.code = country.code;
+    const searchableTags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
+    row.dataset.search = [country.code, country.name, ...country.names, ...searchableTags].map(normalize).join(' ');
     const button = flagButton(country, 'flag-row');
     dragHandle(button, country.code);
     row.append(button);

@@ -18,6 +18,17 @@ Greece + Mongolia = Turkey
 
 Use the names in the flag library or two-letter codes. Names are case- and accent-insensitive. Ingredient order is interchangeable. Blank lines and lines beginning with `#` are ignored. The last valid entry for a pair takes precedence. Malformed lines and unknown flags are reported in the browser console.
 
+## Configure flags
+
+Edit [flags.txt](flags.txt) and refresh the game. Each row contains a two-letter code, a country name, an image URL, and optional comma-separated tags.
+
+```text
+gr | Greece | flags/gr.svg | start, Europe
+tr | Turkey | flags/tr.svg | start, alias:Türkiye
+```
+
+Image URLs can point to a file relative to the game or to an HTTP or HTTPS image. The `start` tag lists a flag at launch. Remove it to hide a flag until a recipe produces it. Discoveries last until the page is refreshed. Other tags are searchable. Use `alias:Name` to add an alternate recipe or search name and `&comma;` for a literal comma inside a tag.
+
 Flag artwork and catalog seed data are from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) under the [MIT license](flags/LICENSE).
 
 The workbench uses a static, public-domain [Natural Earth I shaded relief image](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/).
