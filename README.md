@@ -20,4 +20,4 @@ Use the names in the flag library or two-letter codes. Names are case- and accen
 
 Flag artwork and catalog seed data are from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) under the [MIT license](flags/LICENSE).
 
-The world map uses public-domain Natural Earth land geometry from [World Atlas 2.0.2](https://github.com/topojson/world-atlas/tree/v2.0.2).
+The workbench uses a static, public-domain [Natural Earth I shaded relief image](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/).

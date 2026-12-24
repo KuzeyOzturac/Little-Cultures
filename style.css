@@ -31,8 +31,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
   min-height: 0;
   overflow: hidden;
   border-top: 1px solid var(--line);
-  background: url("world-map.svg") center / 94% 92% no-repeat,
-    radial-gradient(circle, #d0c8b3 1px, transparent 1.2px) 0 0 / 20px 20px, #f5f1e6;
+  background: #789fbb url("world-map.jpg") center / contain no-repeat;
 }
 .catalog-head { padding: 16px 18px 0; }
 .catalog label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
