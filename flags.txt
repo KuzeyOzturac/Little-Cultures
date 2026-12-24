@@ -284,3 +284,4 @@ Romanestan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_th
 Suwayda | https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Druze_%28version%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Sweida, alias:Druze
 Gorno-Badakhshan | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Flag_of_Gorno-Badakhshan.svg/1280px-Flag_of_Gorno-Badakhshan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail | alias:Badakhshan
 Karakalpakstan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Karakalpakstan.svg/1280px-Flag_of_Karakalpakstan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Zanzibar | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Zanzibar_%28January-April_1964%29.svg/1280px-Flag_of_Zanzibar_%28January-April_1964%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
