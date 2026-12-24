@@ -87,3 +87,5 @@ Uzbekistan + China = Xinjiang
 Vanuatu + France = New Caledonia
 Nigeria + France = Niger
 Niger + UK = Nigeria
+Tonga + New Zealand = Niue
+Australia + New Zealand = Norfolk Island
