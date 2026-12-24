@@ -39,3 +39,4 @@ Nigeria + Vatican = Biafra
 Sudan + Vatican = South Sudan
 Denmark + Canada = Greenland
 Philippines + USA = Guam
+France + UK = Jersey + Guernsey
