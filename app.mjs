@@ -226,6 +226,20 @@ function updateDrag(event) {
   };
 }
 
+function flickAway(preview, x, y) {
+  const bounds = board.getBoundingClientRect();
+  const dx = x - Math.max(bounds.left, Math.min(bounds.right, x));
+  const dy = y - Math.max(bounds.top, Math.min(bounds.bottom, y));
+  const distance = Math.hypot(dx, dy) || 1;
+  const direction = `translate(${dx * 44 / distance}px, ${dy * 44 / distance}px)`;
+  const start = preview.style.transform;
+  const motion = preview.animate([
+    {transform: start, opacity: 1},
+    {transform: `${start} ${direction} scale(.35)`, opacity: 0}
+  ], {duration: 190, easing: 'ease-out', fill: 'forwards'});
+  motion.finished.then(() => preview.remove(), () => preview.remove());
+}
+
 function endDrag() {
   const drag = dragging;
   if (!drag) return;
@@ -266,6 +280,10 @@ document.addEventListener('pointerup', event => {
     y: y + (.5 - anchorY) * preview.offsetHeight * (scale - 1) / board.clientHeight,
     scale
   };
+  if (!inside && source && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    flickAway(preview, event.clientX, event.clientY);
+    dragging.preview = undefined;
+  }
   endDrag();
   if (!inside) {
     removeTile(source);
