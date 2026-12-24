@@ -24,3 +24,6 @@ Mexico + UK = Belize
 France + Sudan = Mali
 Mauritius + UK = British Indian Ocean Territory
 India + UK = British Indian Ocean Territory
+USA + UK = Canada
+USA + France = Canada
+Jamaica + UK = Cayman Islands
