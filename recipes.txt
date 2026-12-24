@@ -27,3 +27,4 @@ India + UK = British Indian Ocean Territory
 USA + UK = Canada
 USA + France = Canada
 Jamaica + UK = Cayman Islands
+Netherlands + Venezuela = Curacao
