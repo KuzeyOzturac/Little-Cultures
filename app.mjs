@@ -145,6 +145,33 @@ function settle(tile, drop, bounced = false) {
   );
 }
 
+function revealCombination(result, sourceCode, targetCode, drop) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dx = (drop.x - result.x) * board.clientWidth;
+  const dy = (drop.y - result.y) * board.clientHeight;
+  const mergeDuration = 150;
+  for (const [code, x, y, scale] of [[targetCode, 0, 0, 1], [sourceCode, dx, dy, drop.scale]]) {
+    const image = document.createElement('img');
+    image.src = `flags/${code}.svg`;
+    image.alt = '';
+    image.className = 'merge-flag';
+    image.style.left = `${result.x * 100}%`;
+    image.style.top = `${result.y * 100}%`;
+    board.append(image);
+    const motion = image.animate([
+      {transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 1},
+      {transform: 'translate(0, 0) scale(.65)', opacity: 0}
+    ], {duration: mergeDuration, easing: 'ease-in', fill: 'forwards'});
+    motion.finished.then(() => image.remove(), () => image.remove());
+  }
+
+  result.button.animate([
+    {transform: 'scale(.6)', opacity: 0},
+    {transform: 'scale(1.18)', opacity: 1, offset: .55},
+    {transform: 'scale(1)', opacity: 1}
+  ], {delay: 105, duration: 270, easing: 'ease-out', fill: 'backwards'});
+}
+
 function combine(source, target, sourceCode, drop) {
   const result = recipes.get(recipeKey(sourceCode, target.code));
   if (!result) {
@@ -157,7 +184,7 @@ function combine(source, target, sourceCode, drop) {
   }
   removeTile(source);
   removeTile(target);
-  addTile(result, target);
+  revealCombination(addTile(result, target), sourceCode, target.code, drop);
   status.textContent = `${countries.get(sourceCode).name} + ${countries.get(target.code).name} = ${countries.get(result).name}`;
 }
 
@@ -266,6 +293,7 @@ new ResizeObserver(() => {
 cleanup.addEventListener('click', () => {
   endDrag();
   for (const tile of tiles.values()) removeTile(tile);
+  board.querySelectorAll(".merge-flag").forEach(image => image.remove());
   status.textContent = 'Workbench cleared.';
   syncBoard();
   search.focus();
