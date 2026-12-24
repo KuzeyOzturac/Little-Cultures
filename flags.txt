@@ -282,3 +282,4 @@ Buryatia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Bury
 Kalmykia | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Kalmykia.svg/3840px-Flag_of_Kalmykia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
 Romanestan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_the_Romani_people.svg/1280px-Flag_of_the_Romani_people.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | alias:Romani
 Suwayda | https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Druze_%28version%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Sweida, alias:Druze
+Gorno-Badakhshan | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Flag_of_Gorno-Badakhshan.svg/1280px-Flag_of_Gorno-Badakhshan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail | alias:Badakhshan
