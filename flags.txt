@@ -142,13 +142,13 @@ Marshall Islands | flags/mh.svg | start
 Martinique | flags/mq.svg |
 Mauritania | flags/mr.svg | start
 Mauritius | flags/mu.svg | start
-Mayotte | flags/yt.svg | start
+Mayotte | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_Mayotte_%28local%29.svg/1280px-Flag_of_Mayotte_%28local%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail |
 Mexico | flags/mx.svg | start
 Moldova | flags/md.svg | start
 Monaco | flags/mc.svg | start
 Mongolia | flags/mn.svg | start
 Montenegro | flags/me.svg | start
-Montserrat | flags/ms.svg | start
+Montserrat | flags/ms.svg |
 Morocco | flags/ma.svg | start
 Mozambique | flags/mz.svg | start
 Myanmar | flags/mm.svg | start, alias:Burma
@@ -156,16 +156,16 @@ Namibia | flags/na.svg | start
 Nauru | flags/nr.svg | start
 Nepal | flags/np.svg | start
 Netherlands | flags/nl.svg | start, alias: Holland
-New Caledonia | flags/nc.svg | start
+New Caledonia | flags/nc.svg |
 New Zealand | flags/nz.svg | start
 Nicaragua | flags/ni.svg | start
 Niger | flags/ne.svg | start
 Nigeria | flags/ng.svg | start
-Niue | flags/nu.svg | start
-Norfolk Island | flags/nf.svg | start
+Niue | flags/nu.svg |
+Norfolk Island | flags/nf.svg |
 North Korea | flags/kp.svg |
 North Macedonia | flags/mk.svg | start, alias:Macedonia
-Northern Mariana Islands | flags/mp.svg | start
+Northern Mariana Islands | flags/mp.svg |
 Norway | flags/no.svg | start
 Oman | flags/om.svg | start
 Pakistan | flags/pk.svg | start
@@ -274,3 +274,9 @@ Northern Ireland | https://upload.wikimedia.org/wikipedia/commons/4/43/Flag_of_N
 Scotland | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_Scotland.svg/1280px-Flag_of_Scotland.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail
 Wales | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Wales.svg/1280px-Flag_of_Wales.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
 Somaliland | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_Somaliland.svg/3840px-Flag_of_Somaliland.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Tibet | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_Tibet.svg/1280px-Flag_of_Tibet.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Xinjiang | https://upload.wikimedia.org/wikipedia/commons/2/2c/Kokbayraq_flag.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Uyghurstan, alias:East Turkestan
+South Yemen | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_South_Yemen.svg/3840px-Flag_of_South_Yemen.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Tuva | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Tuva.svg/3840px-Flag_of_Tuva.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Buryatia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Buryatia.svg/3840px-Flag_of_Buryatia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Kalmykia | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Kalmykia.svg/3840px-Flag_of_Kalmykia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
