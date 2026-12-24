@@ -6,7 +6,7 @@ A browser game about combining country flags. The library starts with 250 flags 
 
 Run `python3 -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000). The game needs no build step or runtime dependencies.
 
-Drag flags from the library to the workbench. Drop one flag onto another to try a recipe. On a touchscreen, drag by the flag image. Double-click a flag on the workbench to duplicate it. Drag a flag out of the workbench to remove it. **Clean up** empties the workbench.
+Drag flags from the library to the workbench. Drop one flag onto another to try a recipe. On a touchscreen, drag by the flag image. Double-click a flag on the workbench to duplicate it. Drag a flag from the workbench into the library to remove it. **Clean up** empties the workbench.
 
 ## Add recipes
 
@@ -30,5 +30,3 @@ Turkey | flags/tr.svg | start, alias:Türkiye
 Image URLs can point to a file relative to the game or to an HTTP or HTTPS image. The `start` tag lists a flag at launch. Remove it to hide a flag until a recipe produces it. Discoveries last until the page is refreshed. Other tags are searchable. Use `alias:Name` to add an alternate recipe or search name and `&comma;` for a literal comma inside a tag.
 
 Flag artwork and catalog seed data are from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) under the [MIT license](flags/LICENSE).
-
-The workbench uses a static, public-domain [Natural Earth I shaded relief image](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/).
