@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10101c">
   <title>Little Cultures</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script type="module" src="app.mjs?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="module" src="app.mjs?v=6"></script>
 </head>
 <body>
   <h1 class="visually-hidden">Little Cultures</h1>
@@ -23,14 +23,19 @@
     </section>
     <aside class="catalog" aria-label="Flag library">
       <div class="catalog-tools">
-        <button id="search-toggle" class="icon-button" type="button" aria-label="Search flags" aria-expanded="false" aria-controls="search-panel" title="Search flags" disabled>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5"/>
-            <path d="m15.2 15.2 5 5"/>
-          </svg>
-        </button>
-        <div id="search-panel" inert>
-          <input id="search" type="search" aria-label="Search flags" placeholder="Search countries…" autocomplete="off" disabled>
+        <div class="search-control">
+          <button id="search-toggle" class="icon-button" type="button" aria-label="Search flags" aria-expanded="false" aria-controls="search-panel" title="Search flags" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <g class="search-glyph">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m15.2 15.2 5 5"/>
+              </g>
+              <path class="close-glyph" d="m7 7 10 10M17 7 7 17"/>
+            </svg>
+          </button>
+          <div id="search-panel" inert>
+            <input id="search" type="search" aria-label="Search flags" placeholder="Search countries…" autocomplete="off" disabled>
+          </div>
         </div>
       </div>
       <p id="results" role="status" hidden></p>

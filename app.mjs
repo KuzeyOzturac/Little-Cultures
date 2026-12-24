@@ -437,6 +437,9 @@ cleanup.addEventListener('click', () => {
 });
 function toggleSearch(open) {
   searchToggle.setAttribute('aria-expanded', String(open));
+  const label = open ? 'Close search' : 'Search flags';
+  searchToggle.setAttribute('aria-label', label);
+  searchToggle.title = label;
   searchPanel.inert = !open;
   if (open) {
     search.focus();
