@@ -41,12 +41,19 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
 .flag-row:hover { background: #ebeede; }
 .flag-row img { width: 36px; height: 27px; object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1px #183c3220; }
 .tile { position: absolute; translate: -50% -50%; display: block; width: 80px; height: 60px; padding: 0; background: none; border: 0; cursor: grab; touch-action: none; }
-.tile img, .drag-preview { display: block; width: 80px; height: 60px; object-fit: contain; border-radius: 3px; }
+.tile img, .drag-preview img { display: block; width: 80px; height: 60px; object-fit: contain; border-radius: 3px; }
 .tile.target img { filter: drop-shadow(0 0 4px #386b51); }
 .tile.in-transit { opacity: 0; }
 .flag-row img { touch-action: none; }
 .flag-row, .tile, .drag-preview { user-select: none; -webkit-user-select: none; }
 .drag-preview { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .drag-preview img { animation: flag-lift 150ms cubic-bezier(.2, .8, .3, 1) both; }
+}
+@keyframes flag-lift {
+  from { scale: 1; }
+  to { scale: 1.12; }
+}
 .tile:active, .flag-row:active { cursor: grabbing; }
 @media (max-width: 660px) {
   main { grid-template-columns: 1fr; padding-block: 12px; gap: 12px; }

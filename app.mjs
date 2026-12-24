@@ -132,13 +132,16 @@ function landingNear(target, source) {
     ?? candidates.at(-1);
 }
 
-function bounce(tile, drop) {
+function settle(tile, drop, bounced = false) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dx = (drop.x - tile.x) * board.clientWidth;
   const dy = (drop.y - tile.y) * board.clientHeight;
   tile.button.animate(
-    [{transform: `translate(${dx}px, ${dy}px)`}, {transform: 'translate(0, 0)'}],
-    {duration: 320, easing: 'cubic-bezier(.22, 1.12, .36, 1)'}
+    [
+      {transform: `translate(${dx}px, ${dy}px) scale(${drop.scale})`},
+      {transform: 'translate(0, 0) scale(1)'}
+    ],
+    {duration: bounced ? 320 : 190, easing: 'cubic-bezier(.22, 1.12, .36, 1)'}
   );
 }
 
@@ -148,7 +151,7 @@ function combine(source, target, sourceCode, drop) {
     const landing = landingNear(target, source);
     const tile = source ?? addTile(sourceCode, landing);
     if (source) place(tile, landing.x, landing.y);
-    bounce(tile, drop);
+    settle(tile, drop, true);
     status.textContent = `No recipe for ${countries.get(sourceCode).name} + ${countries.get(target.code).name}.`;
     return;
   }
@@ -210,7 +213,10 @@ document.addEventListener('pointermove', event => {
   if (event.pointerId !== dragging?.pointerId) return;
   if (!dragging.preview) {
     if (Math.hypot(event.clientX - dragging.startX, event.clientY - dragging.startY) < 5) return;
-    dragging.preview = dragging.image.cloneNode();
+    dragging.preview = document.createElement('div');
+    const flag = dragging.image.cloneNode();
+    flag.style.transformOrigin = `${dragging.anchorX * 100}% ${dragging.anchorY * 100}%`;
+    dragging.preview.append(flag);
     dragging.preview.className = 'drag-preview';
     dragging.preview.setAttribute('aria-hidden', 'true');
     document.body.append(dragging.preview);
@@ -226,17 +232,24 @@ document.addEventListener('pointerup', event => {
     return;
   }
   const {inside, x, y} = updateDrag(event);
-  const {source, code, target} = dragging;
+  const {source, code, target, preview, anchorX, anchorY} = dragging;
+  const scale = Number.parseFloat(getComputedStyle(preview.firstElementChild).scale) || 1;
+  const drop = {
+    x: x + (.5 - anchorX) * preview.offsetWidth * (scale - 1) / board.clientWidth,
+    y: y + (.5 - anchorY) * preview.offsetHeight * (scale - 1) / board.clientHeight,
+    scale
+  };
   endDrag();
   if (!inside) {
     removeTile(source);
     if (source) status.textContent = `Removed ${countries.get(code).name}.`;
     syncBoard();
   } else if (target) {
-    combine(source, target, code, {x, y});
+    combine(source, target, code, drop);
   } else {
-    if (source) place(source, x, y);
-    else addTile(code, {x, y});
+    const tile = source ?? addTile(code, {x, y});
+    if (source) place(tile, x, y);
+    settle(tile, drop);
     status.textContent = '';
   }
 });
