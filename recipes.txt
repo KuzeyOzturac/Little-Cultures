@@ -104,3 +104,4 @@ Equatorial Guinea + Portugal = São Tomé & Príncipe
 Gambia + France = Senegal
 UK + Argentina = Falkland Islands + South Georgia & South Sandwich Islands
 India + Tibet = Bhutan + Sri Lanka
+Greenland + Norway = Svalbard and Jan Mayen
