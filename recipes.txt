@@ -102,3 +102,4 @@ Angola + UK = St. Helena
 Madagascar + France = Reunion
 Equatorial Guinea + Portugal = São Tomé & Príncipe
 Gambia + France = Senegal
+UK + Argentina = Falkland Islands
