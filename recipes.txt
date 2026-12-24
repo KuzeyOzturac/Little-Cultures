@@ -53,3 +53,7 @@ Mongolia + Serbia = Bulgaria
 Canada + UK = Bermuda
 Italy + France = Monaco + Corsica
 Austria + Switzerland = Liechtenstein
+Corsica + Italy = Sardinia
+Malta + Italy = Sicily
+Canada + France = Quebec
+Russia + USA = Alaska
