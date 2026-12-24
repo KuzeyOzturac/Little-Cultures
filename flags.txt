@@ -101,7 +101,7 @@ Haiti | flags/ht.svg | start
 Heard & McDonald Islands | flags/hm.svg | start, alias:Heard Island and McDonald Islands
 Vatican City | flags/va.svg | start, alias:Holy See
 Honduras | flags/hn.svg | start
-Hong Kong SAR China | flags/hk.svg | start, alias:Hong Kong
+Hong Kong | flags/hk.svg | alias:Hong Kong SAR China
 Hungary | flags/hu.svg | start
 Iceland | flags/is.svg | start
 India | flags/in.svg | start
@@ -131,7 +131,7 @@ Libya | flags/ly.svg | start
 Liechtenstein | flags/li.svg | start
 Lithuania | flags/lt.svg | start
 Luxembourg | flags/lu.svg | start
-Macao SAR China | flags/mo.svg | start, alias:Macau
+Macau | flags/mo.svg | alias:Macao SAR China
 Madagascar | flags/mg.svg | start
 Malawi | flags/mw.svg | start
 Malaysia | flags/my.svg | start
