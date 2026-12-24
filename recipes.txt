@@ -40,3 +40,5 @@ Sudan + Vatican = South Sudan
 Denmark + Canada = Greenland
 Philippines + USA = Guam
 France + UK = Jersey + Guernsey
+Guinea + Spain = Equatorial Guinea
+Guinea + Portugal = Guinea-Bissau
