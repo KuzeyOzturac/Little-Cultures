@@ -45,6 +45,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
 .merge-flag { position: absolute; translate: -50% -50%; pointer-events: none; }
 .tile.target img { filter: drop-shadow(0 0 4px #386b51); }
 .tile.in-transit { opacity: 0; }
+.flag-row.in-transit img { opacity: .4; }
 .flag-row img { touch-action: none; }
 .flag-row, .tile, .drag-preview { user-select: none; -webkit-user-select: none; }
 .drag-preview { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; will-change: transform; }
@@ -52,7 +53,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
   .drag-preview img { animation: flag-lift 150ms cubic-bezier(.2, .8, .3, 1) both; }
 }
 @keyframes flag-lift {
-  from { scale: 1; }
+  from { scale: var(--pickup-scale, 1); }
   to { scale: 1.12; }
 }
 .tile:active, .flag-row:active { cursor: grabbing; }

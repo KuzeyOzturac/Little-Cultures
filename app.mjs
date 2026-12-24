@@ -63,7 +63,7 @@ function dragHandle(button, code, source) {
     button.setPointerCapture(event.pointerId);
   });
   button.addEventListener('lostpointercapture', event => {
-    if (event.pointerId === dragging?.pointerId) endDrag();
+    if (event.pointerId === dragging?.pointerId) cancelDrag();
   });
 }
 
@@ -190,6 +190,8 @@ function combine(source, target, sourceCode, drop) {
 
 function updateDrag(event) {
   const drag = dragging;
+  drag.lastX = event.clientX;
+  drag.lastY = event.clientY;
   const bounds = board.getBoundingClientRect();
   const inside = event.clientX >= bounds.left && event.clientX < bounds.right &&
     event.clientY >= bounds.top && event.clientY < bounds.bottom;
@@ -226,12 +228,17 @@ function updateDrag(event) {
   };
 }
 
-function flickAway(preview, x, y) {
+function flickAway(drag) {
+  if (!drag.preview || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const {preview, lastX: x, lastY: y} = drag;
   const bounds = board.getBoundingClientRect();
-  const dx = x - Math.max(bounds.left, Math.min(bounds.right, x));
-  const dy = y - Math.max(bounds.top, Math.min(bounds.bottom, y));
+  const edgeX = x - Math.max(bounds.left, Math.min(bounds.right, x));
+  const edgeY = y - Math.max(bounds.top, Math.min(bounds.bottom, y));
+  const dx = edgeX || edgeY ? edgeX : x - drag.startX;
+  const dy = edgeX || edgeY ? edgeY : y - drag.startY;
   const distance = Math.hypot(dx, dy) || 1;
   const direction = `translate(${dx * 44 / distance}px, ${dy * 44 / distance}px)`;
+  drag.preview = undefined;
   const start = preview.style.transform;
   const motion = preview.animate([
     {transform: start, opacity: 1},
@@ -245,9 +252,14 @@ function endDrag() {
   if (!drag) return;
   dragging = undefined;
   drag.preview?.remove();
-  drag.source?.button.classList.remove('in-transit');
+  drag.button.classList.remove('in-transit');
   drag.target?.button.classList.remove('target');
   if (drag.button.hasPointerCapture(drag.pointerId)) drag.button.releasePointerCapture(drag.pointerId);
+}
+
+function cancelDrag() {
+  if (dragging && !dragging.source) flickAway(dragging);
+  endDrag();
 }
 
 document.addEventListener('pointermove', event => {
@@ -261,7 +273,10 @@ document.addEventListener('pointermove', event => {
     dragging.preview.className = 'drag-preview';
     dragging.preview.setAttribute('aria-hidden', 'true');
     document.body.append(dragging.preview);
-    dragging.source?.button.classList.add('in-transit');
+    if (!dragging.source) {
+      flag.style.setProperty('--pickup-scale', dragging.image.offsetWidth / flag.offsetWidth);
+    }
+    dragging.button.classList.add('in-transit');
   }
   updateDrag(event);
 });
@@ -280,10 +295,7 @@ document.addEventListener('pointerup', event => {
     y: y + (.5 - anchorY) * preview.offsetHeight * (scale - 1) / board.clientHeight,
     scale
   };
-  if (!inside && source && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    flickAway(preview, event.clientX, event.clientY);
-    dragging.preview = undefined;
-  }
+  if (!inside) flickAway(dragging);
   endDrag();
   if (!inside) {
     removeTile(source);
@@ -300,9 +312,9 @@ document.addEventListener('pointerup', event => {
 });
 
 document.addEventListener('pointercancel', event => {
-  if (event.pointerId === dragging?.pointerId) endDrag();
+  if (event.pointerId === dragging?.pointerId) cancelDrag();
 });
-window.addEventListener('blur', endDrag);
+window.addEventListener('blur', cancelDrag);
 
 new ResizeObserver(() => {
   for (const tile of tiles.values()) place(tile, tile.x, tile.y);
