@@ -88,17 +88,17 @@ Germany | flags/de.svg | start
 Ghana | flags/gh.svg | start
 Gibraltar | flags/gi.svg |
 Greece | flags/gr.svg | start
-Greenland | flags/gl.svg | start
+Greenland | flags/gl.svg |
 Grenada | flags/gd.svg | start
-Guadeloupe | flags/gp.svg | start
-Guam | flags/gu.svg | start
+Guadeloupe | flags/gp.svg |
+Guam | flags/gu.svg |
 Guatemala | flags/gt.svg | start
-Guernsey | flags/gg.svg | start
+Guernsey | flags/gg.svg |
 Guinea | flags/gn.svg | start
 Guinea-Bissau | flags/gw.svg | start
 Guyana | flags/gy.svg | start
 Haiti | flags/ht.svg | start
-Heard & McDonald Islands | flags/hm.svg | start, alias:Heard Island and McDonald Islands
+Heard & McDonald Islands | flags/hm.svg | alias:Heard Island and McDonald Islands
 Vatican City | flags/va.svg | start, alias:Holy See, alias:Vatican, alias:Papacy
 Honduras | flags/hn.svg | start
 Hong Kong | flags/hk.svg | alias:Hong Kong SAR China
@@ -114,7 +114,7 @@ Israel | flags/il.svg | start
 Italy | flags/it.svg | start
 Jamaica | flags/jm.svg | start
 Japan | flags/jp.svg | start
-Jersey | flags/je.svg | start
+Jersey | flags/je.svg |
 Jordan | flags/jo.svg | start
 Kazakhstan | flags/kz.svg | start
 Kenya | flags/ke.svg | start
@@ -214,7 +214,7 @@ Spain | flags/es.svg | start
 Sri Lanka | flags/lk.svg | start
 Palestine | flags/ps.svg | alias:Palestinian Territories
 Sudan | flags/sd.svg | start
-Suriname | flags/sr.svg | start
+Suriname | flags/sr.svg | start, alias:Dutch Guiana
 Svalbard & Jan Mayen | flags/sj.svg | start, alias:Svalbard and Jan Mayen
 Sweden | flags/se.svg | start
 Switzerland | flags/ch.svg | start
