@@ -251,3 +251,4 @@ Western Sahara | flags/eh.svg | start
 Yemen | flags/ye.svg | start
 Zambia | flags/zm.svg | start
 Zimbabwe | flags/zw.svg | start
+Northern Cyprus | https://upload.wikimedia.org/wikipedia/commons/1/1e/Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Turkish Republic of Northern Cyprus
