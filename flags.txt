@@ -238,7 +238,7 @@ Ukraine | flags/ua.svg | start
 United Arab Emirates | flags/ae.svg | start
 United Kingdom | flags/gb.svg | start, alias:UK, alias:England, alias:Britain
 U.S. Outlying Islands | flags/um.svg | start, alias:United States Minor Outlying Islands
-United States | flags/us.svg | start, alias:United States of America, alias:USA
+United States | flags/us.svg | start, alias:United States of America, alias:USA, alias:US
 Uruguay | flags/uy.svg | start
 Uzbekistan | flags/uz.svg | start
 Vanuatu | flags/vu.svg | start
