@@ -76,3 +76,4 @@ Lithuania + Russia = Belarus
 Mozambique + Saudi Arabia = Comoros
 Mozambique + Indonesia = Madagascar
 Madagascar + Saudi Arabia = Comoros
+Sri Lanka + Saudi Arabia = Maldives
