@@ -79,7 +79,7 @@ Fiji | flags/fj.svg | start
 Finland | flags/fi.svg | start
 France | flags/fr.svg | start
 French Guiana | flags/gf.svg |
-French Polynesia | flags/pf.svg |
+French Polynesia | flags/pf.svg | alias:Tahiti
 French Southern Territories | flags/tf.svg | alias:French Southern and Antarctic Lands, alias:TAAF
 Gabon | flags/ga.svg | start
 Gambia | flags/gm.svg | start, alias:The Gambia
@@ -175,7 +175,7 @@ Papua New Guinea | flags/pg.svg | start
 Paraguay | flags/py.svg | start
 Peru | flags/pe.svg | start
 Philippines | flags/ph.svg | start
-Pitcairn Islands | flags/pn.svg | start, alias:Pitcairn
+Pitcairn Islands | flags/pn.svg | alias:Pitcairn
 Poland | flags/pl.svg | start
 Portugal | flags/pt.svg | start
 Puerto Rico | flags/pr.svg | start
