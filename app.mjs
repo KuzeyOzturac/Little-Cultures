@@ -241,15 +241,18 @@ function flickAway(drag) {
   const edgeY = y - Math.max(bounds.top, Math.min(bounds.bottom, y));
   const dx = edgeX || edgeY ? edgeX : x - drag.startX;
   const dy = edgeX || edgeY ? edgeY : y - drag.startY;
+  drag.preview = undefined;
+  shrinkAway(preview, preview.style.transform, dx, dy);
+}
+
+function shrinkAway(element, start, dx, dy) {
   const distance = Math.hypot(dx, dy) || 1;
   const direction = `translate(${dx * 44 / distance}px, ${dy * 44 / distance}px)`;
-  drag.preview = undefined;
-  const start = preview.style.transform;
-  const motion = preview.animate([
-    {transform: start, opacity: 1},
+  const motion = element.animate([
+    {transform: start || 'none', opacity: getComputedStyle(element).opacity},
     {transform: `${start} ${direction} scale(.35)`, opacity: 0}
   ], {duration: 190, easing: 'ease-out', fill: 'forwards'});
-  motion.finished.then(() => preview.remove(), () => preview.remove());
+  motion.finished.then(() => element.remove(), () => element.remove());
 }
 
 function endDrag() {
@@ -327,8 +330,21 @@ new ResizeObserver(() => {
 
 cleanup.addEventListener('click', () => {
   endDrag();
-  for (const tile of tiles.values()) removeTile(tile);
-  board.querySelectorAll(".merge-flag").forEach(image => image.remove());
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const tile of tiles.values()) {
+    if (reducedMotion) {
+      removeTile(tile);
+      continue;
+    }
+    const {button, x, y} = tile;
+    const transform = getComputedStyle(button).transform;
+    button.disabled = true;
+    button.style.pointerEvents = 'none';
+    shrinkAway(button, transform === 'none' ? '' : transform,
+      (x - .5) * board.clientWidth, (y - .5) * board.clientHeight);
+    tiles.delete(tile.id);
+  }
+  board.querySelectorAll('.merge-flag').forEach(image => image.remove());
   status.textContent = 'Workbench cleared.';
   syncBoard();
   search.focus();
