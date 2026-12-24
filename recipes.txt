@@ -112,3 +112,5 @@ Tanzania + Oman = Zanzibar
 New Zealand + Samoa = Tokelau
 New Zealand + American Samoa = Tokelau
 Ghana + France = Togo
+India + Venezuela = Trinidad & Tobago
+India + Guyana = Trinidad & Tobago
