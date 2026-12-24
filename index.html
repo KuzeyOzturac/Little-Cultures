@@ -19,15 +19,8 @@
         <h2 id="board-title">Workbench</h2>
         <button id="cleanup" class="secondary" type="button" disabled>Clean up</button>
       </header>
-      <div id="board">
-        <div id="welcome">
-          <div class="sample" aria-hidden="true"><img src="flags/gr.svg" alt=""><span>+</span><img src="flags/mn.svg" alt=""></div>
-          <h3>Mix two flags</h3>
-          <p>Drag flags here, then drop one onto another.<br> Drag a flag off the workbench to remove it.</p>
-          <button id="starter" class="primary" type="button" disabled>Try Greece + Mongolia <span aria-hidden="true">↗</span></button>
-        </div>
-      </div>
-      <footer class="board-foot"><span id="count">0 on board</span><span id="status" role="status"></span></footer>
+      <div id="board" aria-label="Flag workbench"></div>
+      <span id="status" class="visually-hidden" role="status"></span>
     </section>
     <aside class="catalog" aria-labelledby="catalog-title">
       <div class="catalog-head">

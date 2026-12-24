@@ -2,8 +2,6 @@ const board = document.querySelector('#board');
 const search = document.querySelector('#search');
 const list = document.querySelector('#flags');
 const cleanup = document.querySelector('#cleanup');
-const starter = document.querySelector('#starter');
-const welcome = document.querySelector('#welcome');
 const results = document.querySelector('#results');
 const status = document.querySelector('#status');
 
@@ -12,7 +10,6 @@ const tiles = new Map();
 const recipes = new Map();
 const aliases = new Map();
 let dragging;
-let suppressClick = false;
 let nextId = 0;
 
 const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
@@ -50,7 +47,6 @@ function flagButton(country, className) {
 
 function dragHandle(button, code, source) {
   button.addEventListener('pointerdown', event => {
-    suppressClick = false;
     if (dragging || !event.isPrimary || event.button !== 0) return;
     // Leave the rest of the catalog row available for touch scrolling.
     if (!source && event.pointerType !== 'mouse' && event.target.tagName !== 'IMG') return;
@@ -82,9 +78,7 @@ function renderCatalog() {
 }
 
 function syncBoard() {
-  welcome.hidden = tiles.size > 0;
   cleanup.disabled = tiles.size === 0;
-  document.querySelector('#count').textContent = `${tiles.size} on board`;
 }
 
 function place(tile, x, y) {
@@ -95,21 +89,7 @@ function place(tile, x, y) {
   tile.button.style.top = `${tile.y * 100}%`;
 }
 
-function nextPosition() {
-  const columns = Math.max(1, Math.floor(board.clientWidth / 88));
-  const rows = Math.max(1, Math.floor(board.clientHeight / 72));
-  for (let i = 0; i < columns * rows; i++) {
-    const x = (i % columns + .5) / columns;
-    const y = (Math.floor(i / columns) + .5) / rows;
-    if ([...tiles.values()].every(tile =>
-      Math.abs(tile.x - x) * board.clientWidth >= 80 ||
-      Math.abs(tile.y - y) * board.clientHeight >= 60
-    )) return {x, y};
-  }
-  return {x: .5, y: .5};
-}
-
-function addTile(code, position = nextPosition()) {
+function addTile(code, position) {
   const id = String(++nextId);
   const button = flagButton(countries.get(code), 'tile');
   const tile = {id, code, button};
@@ -196,7 +176,6 @@ document.addEventListener('pointermove', event => {
     dragging.preview.setAttribute('aria-hidden', 'true');
     document.body.append(dragging.preview);
     dragging.source?.button.classList.add('in-transit');
-    suppressClick = true;
   }
   updateDrag(event);
 });
@@ -265,11 +244,6 @@ async function initialize() {
     row.dataset.search = [...aliases].filter(([, code]) => code === country.code).map(([name]) => name).join(' ');
     const button = flagButton(country, 'flag-row');
     dragHandle(button, country.code);
-    button.addEventListener('click', event => {
-      if (event.detail && suppressClick) return;
-      addTile(country.code);
-      status.textContent = `Added ${country.name}.`;
-    });
     row.append(button);
     fragment.append(row);
   }
@@ -278,21 +252,11 @@ async function initialize() {
   renderCatalog();
   try {
     parseRecipes(await (await load('recipes.txt')).text());
-    starter.hidden = !recipes.has(recipeKey('gr', 'mn'));
-    starter.disabled = false;
   } catch (error) {
-    starter.hidden = true;
     status.textContent = 'Could not load recipes.';
     console.error(error);
   }
 }
-
-starter.addEventListener('click', () => {
-  addTile('gr', {x: .28, y: .5});
-  addTile('mn', {x: .72, y: .5});
-  status.textContent = 'Drag one flag onto the other.';
-  tiles.values().next().value.button.focus();
-});
 
 initialize().catch(error => {
   results.textContent = 'Could not load flags. Open the game through a local web server.';
