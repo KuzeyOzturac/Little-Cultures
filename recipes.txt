@@ -71,3 +71,5 @@ Norway + Scotland = Isle of Man
 Somalia + UK = Somaliland
 Jamaica + UK = Cayman Islands
 Micronesia + UK = Kiribati
+Iraq + UK = Kuwait
+Iraq + USA = Kuwait + KRI
