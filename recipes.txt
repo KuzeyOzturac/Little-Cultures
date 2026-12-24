@@ -85,3 +85,5 @@ South Africa + Germany = Namibia
 Bhutan + China = Tibet
 Uzbekistan + China = Xinjiang
 Vanuatu + France = New Caledonia
+Nigeria + France = Niger
+Niger + UK = Nigeria
