@@ -94,3 +94,4 @@ Oman + UK = UAE
 Yemen + UK = South Yemen
 Mongolia + Russia = Tuva + Buryatia + Kalmykia
 Indonesia + Australia = Papua New Guinea
+Indonesia + Portugal = Timor Leste
