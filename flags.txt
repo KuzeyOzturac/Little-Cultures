@@ -72,7 +72,7 @@ Eritrea | flags/er.svg | start
 Estonia | flags/ee.svg | start
 Eswatini | flags/sz.svg | start
 Ethiopia | flags/et.svg | start
-Falkland Islands | flags/fk.svg | start
+Falkland Islands | flags/fk.svg | alias:Falklands
 Faroe Islands | flags/fo.svg |
 Micronesia | flags/fm.svg | start, alias:Federated States of Micronesia
 Fiji | flags/fj.svg | start
@@ -184,13 +184,13 @@ Republic of the Congo | flags/cg.svg | start, alias:Congo-Brazzaville
 Romania | flags/ro.svg | start
 Russia | flags/ru.svg | start
 Rwanda | flags/rw.svg | start
-Réunion | flags/re.svg | start
-St. Barthélemy | flags/bl.svg | start, alias:Saint Barthélemy
-St. Helena | flags/sh.svg | start, alias:Saint Helena&comma; Ascension and Tristan da Cunha
-St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts and Nevis
+Réunion | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_R%C3%A9union_%28unofficial%29.svg/3840px-Flag_of_R%C3%A9union_%28unofficial%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Reunion
+St. Barthélemy | flags/bl.svg | alias:Saint Barthélemy, alias:St. Barthelemy, alias:Saint Barthelemy
+St. Helena | flags/sh.svg | alias:Saint Helena, alias:Ascension, alias:Tristan da Cunha
+St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts, alias:Nevis
 St. Lucia | flags/lc.svg | start, alias:Saint Lucia
-St. Martin | flags/mf.svg | start, alias:Saint Martin
-St. Pierre & Miquelon | flags/pm.svg | start, alias:Saint Pierre and Miquelon
+St. Martin | flags/mf.svg | alias:Saint Martin
+St. Pierre & Miquelon | flags/pm.svg | alias:Saint Pierre and Miquelon
 St. Vincent & Grenadines | flags/vc.svg | start, alias:Saint Vincent and the Grenadines
 Samoa | flags/ws.svg | start
 San Marino | flags/sm.svg | start
@@ -201,7 +201,7 @@ Serbia | flags/rs.svg | start
 Seychelles | flags/sc.svg | start
 Sierra Leone | flags/sl.svg | start
 Singapore | flags/sg.svg | start
-Sint Maarten | flags/sx.svg | start
+Sint Maarten | flags/sx.svg |
 Slovakia | flags/sk.svg | start
 Slovenia | flags/si.svg | start
 Solomon Islands | flags/sb.svg | start
@@ -280,3 +280,4 @@ South Yemen | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_S
 Tuva | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Tuva.svg/3840px-Flag_of_Tuva.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
 Buryatia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Buryatia.svg/3840px-Flag_of_Buryatia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
 Kalmykia | https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Kalmykia.svg/3840px-Flag_of_Kalmykia.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Romanestan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_the_Romani_people.svg/1280px-Flag_of_the_Romani_people.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | alias:Romani
