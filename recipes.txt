@@ -68,3 +68,4 @@ Ireland + UK = Northern Ireland + Scotland + Wales
 Malaysia + Netherlands = Indonesia
 India + Netherlands = Indonesia
 Norway + Scotland = Isle of Man
+Somalia + UK = Somaliland
