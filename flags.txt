@@ -232,21 +232,21 @@ Tunisia | flags/tn.svg | start
 Turkmenistan | flags/tm.svg | start
 Turks & Caicos Islands | flags/tc.svg | start, alias:Turks and Caicos Islands
 Tuvalu | flags/tv.svg | start
-Turkey | flags/tr.svg | start, alias:Türkiye
+Turkey | flags/tr.svg | start, alias:Türkiye, alias:Turkiye
 Uganda | flags/ug.svg | start
 Ukraine | flags/ua.svg | start
 United Arab Emirates | flags/ae.svg | start, alias:UAE
 United Kingdom | flags/gb.svg | start, alias:UK, alias:England, alias:Britain
-U.S. Outlying Islands | flags/um.svg | start, alias:United States Minor Outlying Islands
+U.S. Outlying Islands | flags/um.svg | alias:United States Minor Outlying Islands, alias:US Outlying Islands, alias:US Minor Outlying Islands
 United States | flags/us.svg | start, alias:United States of America, alias:USA, alias:US
 Uruguay | flags/uy.svg | start
 Uzbekistan | flags/uz.svg | start
 Vanuatu | flags/vu.svg | start
 Venezuela | flags/ve.svg | start
 Vietnam | flags/vn.svg | start
-British Virgin Islands | flags/vg.svg | start, alias:Virgin Islands (British)
-U.S. Virgin Islands | flags/vi.svg | start, alias:Virgin Islands (U.S.)
-Wallis & Futuna | flags/wf.svg | start, alias:Wallis and Futuna
+British Virgin Islands | flags/vg.svg | alias:Virgin Islands (British)
+U.S. Virgin Islands | flags/vi.svg | alias:Virgin Islands (U.S.), alias:US Virgin Islands
+Wallis & Futuna | flags/wf.svg | alias:Wallis and Futuna
 Western Sahara | flags/eh.svg | alias:Sahrawi Arab Democratic Republic, alias:SADR
 Yemen | flags/ye.svg | start
 Zambia | flags/zm.svg | start
