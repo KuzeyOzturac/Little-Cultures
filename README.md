@@ -6,7 +6,7 @@ A browser game about combining country flags. The library starts with 250 flags 
 
 Run `python3 -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000). The game needs no build step or runtime dependencies.
 
-Drag flags from the library to the workbench. Drop one flag onto another to try a recipe. On touchscreens or with a keyboard, activate flags in the library to add them, then activate two flags on the workbench to combine them. **Clean up** empties the workbench.
+Drag flags from the library to the workbench. Drop one flag onto another to try a recipe. You can also click or tap a flag in the library to add it. On a touchscreen, drag by the flag image. Drag a flag out of the workbench to remove it. **Clean up** empties the workbench.
 
 ## Add recipes
 

@@ -11,8 +11,8 @@ const countries = new Map();
 const tiles = new Map();
 const recipes = new Map();
 const aliases = new Map();
-let selected;
 let dragging;
+let suppressClick = false;
 let nextId = 0;
 
 const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
@@ -37,25 +37,36 @@ function flagButton(country, className) {
   const button = document.createElement('button');
   button.className = className;
   button.type = 'button';
-  button.draggable = true;
   const flag = document.createElement('img');
   flag.src = `flags/${country.code}.svg`;
   flag.alt = '';
   flag.draggable = false;
   flag.loading = className === 'flag-row' ? 'lazy' : 'eager';
-  button.append(flag, document.createTextNode(country.name));
+  button.append(flag);
+  if (className === 'tile') button.setAttribute('aria-label', country.name);
+  else button.append(document.createTextNode(country.name));
   return button;
 }
 
-function dragHandle(button, payload) {
-  button.addEventListener('dragstart', event => {
-    dragging = payload;
-    event.dataTransfer.setData('text/plain', button.textContent);
-    event.dataTransfer.effectAllowed = payload.id ? 'move' : 'copy';
+function dragHandle(button, code, source) {
+  button.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (dragging || !event.isPrimary || event.button !== 0) return;
+    // Leave the rest of the catalog row available for touch scrolling.
+    if (!source && event.pointerType !== 'mouse' && event.target.tagName !== 'IMG') return;
+    const image = button.querySelector('img');
+    const bounds = image.getBoundingClientRect();
+    const anchor = (point, start, size) => Math.max(0, Math.min(1, (point - start) / size));
+    dragging = {
+      pointerId: event.pointerId, button, code, source, image,
+      startX: event.clientX, startY: event.clientY,
+      anchorX: anchor(event.clientX, bounds.left, bounds.width),
+      anchorY: anchor(event.clientY, bounds.top, bounds.height)
+    };
+    button.setPointerCapture(event.pointerId);
   });
-  button.addEventListener('dragend', () => {
-    dragging = undefined;
-    clearDropStyles();
+  button.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === dragging?.pointerId) endDrag();
   });
 }
 
@@ -85,14 +96,14 @@ function place(tile, x, y) {
 }
 
 function nextPosition() {
-  const columns = Math.max(1, Math.floor(board.clientWidth / 120));
-  const rows = Math.max(1, Math.floor(board.clientHeight / 96));
+  const columns = Math.max(1, Math.floor(board.clientWidth / 88));
+  const rows = Math.max(1, Math.floor(board.clientHeight / 72));
   for (let i = 0; i < columns * rows; i++) {
     const x = (i % columns + .5) / columns;
     const y = (Math.floor(i / columns) + .5) / rows;
     if ([...tiles.values()].every(tile =>
-      Math.abs(tile.x - x) * board.clientWidth >= 112 ||
-      Math.abs(tile.y - y) * board.clientHeight >= 88
+      Math.abs(tile.x - x) * board.clientWidth >= 80 ||
+      Math.abs(tile.y - y) * board.clientHeight >= 60
     )) return {x, y};
   }
   return {x: .5, y: .5};
@@ -101,29 +112,13 @@ function nextPosition() {
 function addTile(code, position = nextPosition()) {
   const id = String(++nextId);
   const button = flagButton(countries.get(code), 'tile');
-  button.dataset.id = id;
-  button.setAttribute('aria-pressed', 'false');
   const tile = {id, code, button};
-  dragHandle(button, {id, code});
-  button.addEventListener('click', () => {
-    if (selected && selected !== tile) {
-      combine(selected, tile, selected.code, true);
-      return;
-    }
-    select(selected === tile ? undefined : tile);
-    status.textContent = selected ? 'Choose a second flag.' : '';
-  });
+  dragHandle(button, code, tile);
   tiles.set(id, tile);
   board.append(button);
   place(tile, position.x, position.y);
   syncBoard();
   return tile;
-}
-
-function select(tile) {
-  selected?.button.setAttribute('aria-pressed', 'false');
-  selected = tile;
-  selected?.button.setAttribute('aria-pressed', 'true');
 }
 
 function removeTile(tile) {
@@ -132,8 +127,7 @@ function removeTile(tile) {
   tiles.delete(tile.id);
 }
 
-function combine(source, target, sourceCode, focus = false) {
-  select();
+function combine(source, target, sourceCode) {
   const result = recipes.get(recipeKey(sourceCode, target.code));
   if (!result) {
     status.textContent = `No recipe for ${countries.get(sourceCode).name} + ${countries.get(target.code).name}.`;
@@ -141,53 +135,105 @@ function combine(source, target, sourceCode, focus = false) {
   }
   removeTile(source);
   removeTile(target);
-  const tile = addTile(result, target);
-  if (focus) tile.button.focus();
+  addTile(result, target);
   status.textContent = `${countries.get(sourceCode).name} + ${countries.get(target.code).name} = ${countries.get(result).name}`;
 }
 
-function clearDropStyles() {
-  board.classList.remove('over');
-  board.querySelector('.target')?.classList.remove('target');
+function updateDrag(event) {
+  const drag = dragging;
+  const bounds = board.getBoundingClientRect();
+  const inside = event.clientX >= bounds.left && event.clientX < bounds.right &&
+    event.clientY >= bounds.top && event.clientY < bounds.bottom;
+  const width = drag.preview.offsetWidth;
+  const height = drag.preview.offsetHeight;
+  const left = event.clientX - width * drag.anchorX;
+  const top = event.clientY - height * drag.anchorY;
+  drag.preview.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+
+  let target;
+  let largestOverlap = 0;
+  if (inside) {
+    for (const tile of tiles.values()) {
+      if (tile === drag.source) continue;
+      const rect = tile.button.getBoundingClientRect();
+      const overlapWidth = Math.max(0, Math.min(left + width, rect.right) - Math.max(left, rect.left));
+      const overlapHeight = Math.max(0, Math.min(top + height, rect.bottom) - Math.max(top, rect.top));
+      const overlap = overlapWidth * overlapHeight;
+      if (overlap >= width * height * .2 && overlap > largestOverlap) {
+        target = tile;
+        largestOverlap = overlap;
+      }
+    }
+  }
+  if (drag.target !== target) {
+    drag.target?.button.classList.remove('target');
+    target?.button.classList.add('target');
+    drag.target = target;
+  }
+  return {
+    inside,
+    x: (left + width / 2 - bounds.left) / board.clientWidth,
+    y: (top + height / 2 - bounds.top - board.clientTop) / board.clientHeight
+  };
 }
 
-board.addEventListener('dragover', event => {
-  if (!dragging) return;
-  event.preventDefault();
-  event.dataTransfer.dropEffect = dragging.id ? 'move' : 'copy';
-  clearDropStyles();
-  const target = event.target.closest('.tile');
-  if (target && target.dataset.id !== dragging.id) target.classList.add('target');
-  board.classList.add('over');
-});
-board.addEventListener('dragleave', event => {
-  if (!board.contains(event.relatedTarget)) clearDropStyles();
-});
-board.addEventListener('drop', event => {
-  if (!dragging) return;
-  event.preventDefault();
-  const source = tiles.get(dragging.id);
-  const target = tiles.get(event.target.closest('.tile')?.dataset.id);
-  if (target && target !== source) {
-    combine(source, target, dragging.code);
-  } else {
-    const bounds = board.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top - board.clientTop) / board.clientHeight;
-    select();
-    status.textContent = '';
-    if (source) place(source, x, y);
-    else addTile(dragging.code, {x, y});
-  }
+function endDrag() {
+  const drag = dragging;
+  if (!drag) return;
   dragging = undefined;
-  clearDropStyles();
+  drag.preview?.remove();
+  drag.source?.button.classList.remove('in-transit');
+  drag.target?.button.classList.remove('target');
+  if (drag.button.hasPointerCapture(drag.pointerId)) drag.button.releasePointerCapture(drag.pointerId);
+}
+
+document.addEventListener('pointermove', event => {
+  if (event.pointerId !== dragging?.pointerId) return;
+  if (!dragging.preview) {
+    if (Math.hypot(event.clientX - dragging.startX, event.clientY - dragging.startY) < 5) return;
+    dragging.preview = dragging.image.cloneNode();
+    dragging.preview.className = 'drag-preview';
+    dragging.preview.setAttribute('aria-hidden', 'true');
+    document.body.append(dragging.preview);
+    dragging.source?.button.classList.add('in-transit');
+    suppressClick = true;
+  }
+  updateDrag(event);
 });
+
+document.addEventListener('pointerup', event => {
+  if (event.pointerId !== dragging?.pointerId) return;
+  if (!dragging.preview) {
+    endDrag();
+    return;
+  }
+  const {inside, x, y} = updateDrag(event);
+  const {source, code, target} = dragging;
+  endDrag();
+  if (!inside) {
+    removeTile(source);
+    if (source) status.textContent = `Removed ${countries.get(code).name}.`;
+    syncBoard();
+  } else if (target) {
+    combine(source, target, code);
+  } else {
+    if (source) place(source, x, y);
+    else addTile(code, {x, y});
+    status.textContent = '';
+  }
+});
+
+document.addEventListener('pointercancel', event => {
+  if (event.pointerId === dragging?.pointerId) endDrag();
+});
+window.addEventListener('blur', endDrag);
+
 new ResizeObserver(() => {
   for (const tile of tiles.values()) place(tile, tile.x, tile.y);
 }).observe(board);
 
 cleanup.addEventListener('click', () => {
-  select();
+  endDrag();
   for (const tile of tiles.values()) removeTile(tile);
   status.textContent = 'Workbench cleared.';
   syncBoard();
@@ -218,8 +264,9 @@ async function initialize() {
     const row = document.createElement('li');
     row.dataset.search = [...aliases].filter(([, code]) => code === country.code).map(([name]) => name).join(' ');
     const button = flagButton(country, 'flag-row');
-    dragHandle(button, {code: country.code});
-    button.addEventListener('click', () => {
+    dragHandle(button, country.code);
+    button.addEventListener('click', event => {
+      if (event.detail && suppressClick) return;
       addTile(country.code);
       status.textContent = `Added ${country.name}.`;
     });
@@ -243,7 +290,7 @@ async function initialize() {
 starter.addEventListener('click', () => {
   addTile('gr', {x: .28, y: .5});
   addTile('mn', {x: .72, y: .5});
-  status.textContent = 'Drop one flag onto the other, or select both.';
+  status.textContent = 'Drag one flag onto the other.';
   tiles.values().next().value.button.focus();
 });
 

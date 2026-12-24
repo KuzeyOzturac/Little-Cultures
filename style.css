@@ -32,7 +32,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
 .primary:not(:disabled):hover { background: #295646; }
 .primary span { margin-left: 6px; }
 #board { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; border-block: 1px solid var(--line); background: radial-gradient(circle, #d0c8b3 1px, transparent 1.2px) 0 0 / 20px 20px, #f5f1e6; }
-#board.over { background-color: #e9edda; }
 #welcome { text-align: center; padding: 20px; }
 #welcome h3 { font-size: clamp(32px, 5vw, 57px); letter-spacing: -.035em; }
 #welcome p { color: #466256; margin: 8px 0 22px; }
@@ -48,9 +47,13 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
 .flag-row { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px; text-align: left; background: none; border: 0; border-radius: 6px; cursor: grab; }
 .flag-row:hover { background: #ebeede; }
 .flag-row img { width: 36px; border-radius: 3px; box-shadow: 0 0 0 1px #183c3220; }
-.tile { position: absolute; translate: -50% -50%; display: grid; place-items: center; align-content: center; gap: 5px; width: 112px; height: 88px; padding: 4px; background: var(--paper); border: 1px solid #bbb9a7; border-radius: 9px; box-shadow: 0 3px 9px #2c38251c; cursor: grab; font-size: 12px; line-height: 1.15; overflow-wrap: anywhere; }
-.tile img { width: 48px; border-radius: 3px; box-shadow: 0 0 0 1px #183c3220; }
-.tile[aria-pressed="true"], .tile.target { border: 2px solid #386b51; background: #e9efd8; }
+.tile { position: absolute; translate: -50% -50%; display: block; width: 80px; height: 60px; padding: 0; background: none; border: 0; cursor: grab; touch-action: none; }
+.tile img, .drag-preview { display: block; width: 80px; height: 60px; object-fit: contain; }
+.tile.target img { filter: drop-shadow(0 0 4px #386b51); }
+.tile.in-transit { opacity: 0; }
+.flag-row img { touch-action: none; }
+.flag-row, .tile, .drag-preview { user-select: none; -webkit-user-select: none; }
+.drag-preview { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; will-change: transform; }
 .tile:active, .flag-row:active { cursor: grabbing; }
 @media (max-width: 660px) {
   main { grid-template-columns: 1fr; padding-block: 12px; gap: 12px; }
