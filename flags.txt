@@ -1,253 +1,253 @@
-# Country code | Country name | Flag image URL | Comma-separated tags
+# Country name | Flag image URL | Comma-separated tags
 # start shows the flag at launch. Without start, discover it through a recipe.
 # alias:Name adds an alternate name for search and recipes. Other tags are searchable.
-af | Afghanistan | flags/af.svg | start
-ax | Åland Islands | flags/ax.svg | start, alias:Aland Islands
-al | Albania | flags/al.svg | start
-dz | Algeria | flags/dz.svg | start
-as | American Samoa | flags/as.svg | start
-ad | Andorra | flags/ad.svg | start
-ao | Angola | flags/ao.svg | start
-ai | Anguilla | flags/ai.svg | start
-aq | Antarctica | flags/aq.svg | start
-ag | Antigua & Barbuda | flags/ag.svg | start, alias:Antigua and Barbuda
-ar | Argentina | flags/ar.svg | start
-am | Armenia | flags/am.svg | start
-aw | Aruba | flags/aw.svg | start
-au | Australia | flags/au.svg | start
-at | Austria | flags/at.svg | start
-az | Azerbaijan | flags/az.svg | start
-bs | Bahamas | flags/bs.svg | start
-bh | Bahrain | flags/bh.svg | start
-bd | Bangladesh | flags/bd.svg | start
-bb | Barbados | flags/bb.svg | start
-by | Belarus | flags/by.svg | start
-be | Belgium | flags/be.svg | start
-bz | Belize | flags/bz.svg | start
-bj | Benin | flags/bj.svg | start
-bm | Bermuda | flags/bm.svg | start
-bt | Bhutan | flags/bt.svg | start
-bo | Bolivia | flags/bo.svg | start
-bq | Caribbean Netherlands | flags/bq.svg | start, alias:Bonaire&comma; Sint Eustatius and Saba
-ba | Bosnia & Herzegovina | flags/ba.svg | start, alias:Bosnia and Herzegovina
-bw | Botswana | flags/bw.svg | start
-bv | Bouvet Island | flags/bv.svg | start
-br | Brazil | flags/br.svg | start
-io | British Indian Ocean Territory | flags/io.svg | start
-bn | Brunei | flags/bn.svg | start, alias:Brunei Darussalam
-bg | Bulgaria | flags/bg.svg | start
-bf | Burkina Faso | flags/bf.svg | start
-bi | Burundi | flags/bi.svg | start
-cv | Cape Verde | flags/cv.svg | start, alias:Cabo Verde
-kh | Cambodia | flags/kh.svg | start
-cm | Cameroon | flags/cm.svg | start
-ca | Canada | flags/ca.svg | start
-ky | Cayman Islands | flags/ky.svg | start
-cf | Central African Republic | flags/cf.svg | start
-td | Chad | flags/td.svg | start
-cl | Chile | flags/cl.svg | start
-cn | China | flags/cn.svg | start
-cx | Christmas Island | flags/cx.svg | start
-cc | Cocos (Keeling) Islands | flags/cc.svg | start
-co | Colombia | flags/co.svg | start
-km | Comoros | flags/km.svg | start
-ck | Cook Islands | flags/ck.svg | start
-cr | Costa Rica | flags/cr.svg | start
-hr | Croatia | flags/hr.svg | start
-cu | Cuba | flags/cu.svg | start
-cw | Curaçao | flags/cw.svg | start
-cy | Cyprus | flags/cy.svg | start
-cz | Czechia | flags/cz.svg | start, alias:Czech Republic
-ci | Côte d’Ivoire | flags/ci.svg | start, alias:Côte d'Ivoire
-cd | Congo - Kinshasa | flags/cd.svg | start, alias:Democratic Republic of the Congo
-dk | Denmark | flags/dk.svg | start
-dj | Djibouti | flags/dj.svg | start
-dm | Dominica | flags/dm.svg | start
-do | Dominican Republic | flags/do.svg | start
-ec | Ecuador | flags/ec.svg | start
-eg | Egypt | flags/eg.svg | start
-sv | El Salvador | flags/sv.svg | start
-gq | Equatorial Guinea | flags/gq.svg | start
-er | Eritrea | flags/er.svg | start
-ee | Estonia | flags/ee.svg | start
-sz | Eswatini | flags/sz.svg | start
-et | Ethiopia | flags/et.svg | start
-fk | Falkland Islands | flags/fk.svg | start
-fo | Faroe Islands | flags/fo.svg | start
-fm | Micronesia | flags/fm.svg | start, alias:Federated States of Micronesia
-fj | Fiji | flags/fj.svg | start
-fi | Finland | flags/fi.svg | start
-fr | France | flags/fr.svg | start
-gf | French Guiana | flags/gf.svg | start
-pf | French Polynesia | flags/pf.svg | start
-tf | French Southern Territories | flags/tf.svg | start
-ga | Gabon | flags/ga.svg | start
-gm | Gambia | flags/gm.svg | start
-ge | Georgia | flags/ge.svg | start
-de | Germany | flags/de.svg | start
-gh | Ghana | flags/gh.svg | start
-gi | Gibraltar | flags/gi.svg | start
-gr | Greece | flags/gr.svg | start
-gl | Greenland | flags/gl.svg | start
-gd | Grenada | flags/gd.svg | start
-gp | Guadeloupe | flags/gp.svg | start
-gu | Guam | flags/gu.svg | start
-gt | Guatemala | flags/gt.svg | start
-gg | Guernsey | flags/gg.svg | start
-gn | Guinea | flags/gn.svg | start
-gw | Guinea-Bissau | flags/gw.svg | start
-gy | Guyana | flags/gy.svg | start
-ht | Haiti | flags/ht.svg | start
-hm | Heard & McDonald Islands | flags/hm.svg | start, alias:Heard Island and McDonald Islands
-va | Vatican City | flags/va.svg | start, alias:Holy See
-hn | Honduras | flags/hn.svg | start
-hk | Hong Kong SAR China | flags/hk.svg | start, alias:Hong Kong
-hu | Hungary | flags/hu.svg | start
-is | Iceland | flags/is.svg | start
-in | India | flags/in.svg | start
-id | Indonesia | flags/id.svg | start
-ir | Iran | flags/ir.svg | start
-iq | Iraq | flags/iq.svg | start
-ie | Ireland | flags/ie.svg | start
-im | Isle of Man | flags/im.svg | start
-il | Israel | flags/il.svg | start
-it | Italy | flags/it.svg | start
-jm | Jamaica | flags/jm.svg | start
-jp | Japan | flags/jp.svg | start
-je | Jersey | flags/je.svg | start
-jo | Jordan | flags/jo.svg | start
-kz | Kazakhstan | flags/kz.svg | start
-ke | Kenya | flags/ke.svg | start
-ki | Kiribati | flags/ki.svg | start
-xk | Kosovo | flags/xk.svg | start
-kw | Kuwait | flags/kw.svg | start
-kg | Kyrgyzstan | flags/kg.svg | start
-la | Laos | flags/la.svg | start
-lv | Latvia | flags/lv.svg | start
-lb | Lebanon | flags/lb.svg | start
-ls | Lesotho | flags/ls.svg | start
-lr | Liberia | flags/lr.svg | start
-ly | Libya | flags/ly.svg | start
-li | Liechtenstein | flags/li.svg | start
-lt | Lithuania | flags/lt.svg | start
-lu | Luxembourg | flags/lu.svg | start
-mo | Macao SAR China | flags/mo.svg | start, alias:Macau
-mg | Madagascar | flags/mg.svg | start
-mw | Malawi | flags/mw.svg | start
-my | Malaysia | flags/my.svg | start
-mv | Maldives | flags/mv.svg | start
-ml | Mali | flags/ml.svg | start
-mt | Malta | flags/mt.svg | start
-mh | Marshall Islands | flags/mh.svg | start
-mq | Martinique | flags/mq.svg | start
-mr | Mauritania | flags/mr.svg | start
-mu | Mauritius | flags/mu.svg | start
-yt | Mayotte | flags/yt.svg | start
-mx | Mexico | flags/mx.svg | start
-md | Moldova | flags/md.svg | start
-mc | Monaco | flags/mc.svg | start
-mn | Mongolia | flags/mn.svg | start
-me | Montenegro | flags/me.svg | start
-ms | Montserrat | flags/ms.svg | start
-ma | Morocco | flags/ma.svg | start
-mz | Mozambique | flags/mz.svg | start
-mm | Myanmar (Burma) | flags/mm.svg | start, alias:Myanmar
-na | Namibia | flags/na.svg | start
-nr | Nauru | flags/nr.svg | start
-np | Nepal | flags/np.svg | start
-nl | Netherlands | flags/nl.svg | start
-nc | New Caledonia | flags/nc.svg | start
-nz | New Zealand | flags/nz.svg | start
-ni | Nicaragua | flags/ni.svg | start
-ne | Niger | flags/ne.svg | start
-ng | Nigeria | flags/ng.svg | start
-nu | Niue | flags/nu.svg | start
-nf | Norfolk Island | flags/nf.svg | start
-kp | North Korea | flags/kp.svg | start
-mk | North Macedonia | flags/mk.svg | start
-mp | Northern Mariana Islands | flags/mp.svg | start
-no | Norway | flags/no.svg | start
-om | Oman | flags/om.svg | start
-pk | Pakistan | flags/pk.svg | start
-pw | Palau | flags/pw.svg | start
-pa | Panama | flags/pa.svg | start
-pg | Papua New Guinea | flags/pg.svg | start
-py | Paraguay | flags/py.svg | start
-pe | Peru | flags/pe.svg | start
-ph | Philippines | flags/ph.svg | start
-pn | Pitcairn Islands | flags/pn.svg | start, alias:Pitcairn
-pl | Poland | flags/pl.svg | start
-pt | Portugal | flags/pt.svg | start
-pr | Puerto Rico | flags/pr.svg | start
-qa | Qatar | flags/qa.svg | start
-cg | Congo - Brazzaville | flags/cg.svg | start, alias:Republic of the Congo
-ro | Romania | flags/ro.svg | start
-ru | Russia | flags/ru.svg | start
-rw | Rwanda | flags/rw.svg | start
-re | Réunion | flags/re.svg | start
-bl | St. Barthélemy | flags/bl.svg | start, alias:Saint Barthélemy
-sh | St. Helena | flags/sh.svg | start, alias:Saint Helena&comma; Ascension and Tristan da Cunha
-kn | St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts and Nevis
-lc | St. Lucia | flags/lc.svg | start, alias:Saint Lucia
-mf | St. Martin | flags/mf.svg | start, alias:Saint Martin
-pm | St. Pierre & Miquelon | flags/pm.svg | start, alias:Saint Pierre and Miquelon
-vc | St. Vincent & Grenadines | flags/vc.svg | start, alias:Saint Vincent and the Grenadines
-ws | Samoa | flags/ws.svg | start
-sm | San Marino | flags/sm.svg | start
-st | São Tomé & Príncipe | flags/st.svg | start, alias:Sao Tome and Principe
-sa | Saudi Arabia | flags/sa.svg | start
-sn | Senegal | flags/sn.svg | start
-rs | Serbia | flags/rs.svg | start
-sc | Seychelles | flags/sc.svg | start
-sl | Sierra Leone | flags/sl.svg | start
-sg | Singapore | flags/sg.svg | start
-sx | Sint Maarten | flags/sx.svg | start
-sk | Slovakia | flags/sk.svg | start
-si | Slovenia | flags/si.svg | start
-sb | Solomon Islands | flags/sb.svg | start
-so | Somalia | flags/so.svg | start
-za | South Africa | flags/za.svg | start
-gs | South Georgia & South Sandwich Islands | flags/gs.svg | start, alias:South Georgia and the South Sandwich Islands
-kr | South Korea | flags/kr.svg | start
-ss | South Sudan | flags/ss.svg | start
-es | Spain | flags/es.svg | start
-lk | Sri Lanka | flags/lk.svg | start
-ps | Palestinian Territories | flags/ps.svg | start, alias:State of Palestine
-sd | Sudan | flags/sd.svg | start
-sr | Suriname | flags/sr.svg | start
-sj | Svalbard & Jan Mayen | flags/sj.svg | start, alias:Svalbard and Jan Mayen
-se | Sweden | flags/se.svg | start
-ch | Switzerland | flags/ch.svg | start
-sy | Syria | flags/sy.svg | start
-tw | Taiwan | flags/tw.svg | start
-tj | Tajikistan | flags/tj.svg | start
-tz | Tanzania | flags/tz.svg | start
-th | Thailand | flags/th.svg | start
-tl | Timor-Leste | flags/tl.svg | start
-tg | Togo | flags/tg.svg | start
-tk | Tokelau | flags/tk.svg | start
-to | Tonga | flags/to.svg | start
-tt | Trinidad & Tobago | flags/tt.svg | start, alias:Trinidad and Tobago
-tn | Tunisia | flags/tn.svg | start
-tm | Turkmenistan | flags/tm.svg | start
-tc | Turks & Caicos Islands | flags/tc.svg | start, alias:Turks and Caicos Islands
-tv | Tuvalu | flags/tv.svg | start
-tr | Turkey | flags/tr.svg | start, alias:Türkiye
-ug | Uganda | flags/ug.svg | start
-ua | Ukraine | flags/ua.svg | start
-ae | United Arab Emirates | flags/ae.svg | start
-gb | United Kingdom | flags/gb.svg | start, alias:UK
-um | U.S. Outlying Islands | flags/um.svg | start, alias:United States Minor Outlying Islands
-us | United States | flags/us.svg | start, alias:United States of America, alias:USA
-uy | Uruguay | flags/uy.svg | start
-uz | Uzbekistan | flags/uz.svg | start
-vu | Vanuatu | flags/vu.svg | start
-ve | Venezuela | flags/ve.svg | start
-vn | Vietnam | flags/vn.svg | start
-vg | British Virgin Islands | flags/vg.svg | start, alias:Virgin Islands (British)
-vi | U.S. Virgin Islands | flags/vi.svg | start, alias:Virgin Islands (U.S.)
-wf | Wallis & Futuna | flags/wf.svg | start, alias:Wallis and Futuna
-eh | Western Sahara | flags/eh.svg | start
-ye | Yemen | flags/ye.svg | start
-zm | Zambia | flags/zm.svg | start
-zw | Zimbabwe | flags/zw.svg | start
+Afghanistan | flags/af.svg | start
+Åland Islands | flags/ax.svg | start, alias:Aland Islands
+Albania | flags/al.svg | start
+Algeria | flags/dz.svg | start
+American Samoa | flags/as.svg | start
+Andorra | flags/ad.svg | start
+Angola | flags/ao.svg | start
+Anguilla | flags/ai.svg | start
+Antarctica | flags/aq.svg | start
+Antigua & Barbuda | flags/ag.svg | start, alias:Antigua and Barbuda
+Argentina | flags/ar.svg | start
+Armenia | flags/am.svg | start
+Aruba | flags/aw.svg | start
+Australia | flags/au.svg | start
+Austria | flags/at.svg | start
+Azerbaijan | flags/az.svg | start
+Bahamas | flags/bs.svg | start
+Bahrain | flags/bh.svg | start
+Bangladesh | flags/bd.svg | start
+Barbados | flags/bb.svg | start
+Belarus | flags/by.svg | start
+Belgium | flags/be.svg | start
+Belize | flags/bz.svg | start
+Benin | flags/bj.svg | start
+Bermuda | flags/bm.svg | start
+Bhutan | flags/bt.svg | start
+Bolivia | flags/bo.svg | start
+Caribbean Netherlands | flags/bq.svg | start, alias:Bonaire&comma; Sint Eustatius and Saba
+Bosnia & Herzegovina | flags/ba.svg | start, alias:Bosnia and Herzegovina
+Botswana | flags/bw.svg | start
+Bouvet Island | flags/bv.svg | start
+Brazil | flags/br.svg | start
+British Indian Ocean Territory | flags/io.svg | start
+Brunei | flags/bn.svg | start, alias:Brunei Darussalam
+Bulgaria | flags/bg.svg | start
+Burkina Faso | flags/bf.svg | start
+Burundi | flags/bi.svg | start
+Cape Verde | flags/cv.svg | start, alias:Cabo Verde
+Cambodia | flags/kh.svg | start
+Cameroon | flags/cm.svg | start
+Canada | flags/ca.svg | start
+Cayman Islands | flags/ky.svg | start
+Central African Republic | flags/cf.svg | start
+Chad | flags/td.svg | start
+Chile | flags/cl.svg | start
+China | flags/cn.svg | start
+Christmas Island | flags/cx.svg | start
+Cocos (Keeling) Islands | flags/cc.svg | start
+Colombia | flags/co.svg | start
+Comoros | flags/km.svg | start
+Cook Islands | flags/ck.svg | start
+Costa Rica | flags/cr.svg | start
+Croatia | flags/hr.svg | start
+Cuba | flags/cu.svg | start
+Curaçao | flags/cw.svg | start
+Cyprus | flags/cy.svg | start
+Czechia | flags/cz.svg | start, alias:Czech Republic
+Côte d’Ivoire | flags/ci.svg | start, alias:Côte d'Ivoire
+Congo - Kinshasa | flags/cd.svg | start, alias:Democratic Republic of the Congo
+Denmark | flags/dk.svg | start
+Djibouti | flags/dj.svg | start
+Dominica | flags/dm.svg | start
+Dominican Republic | flags/do.svg | start
+Ecuador | flags/ec.svg | start
+Egypt | flags/eg.svg | start
+El Salvador | flags/sv.svg | start
+Equatorial Guinea | flags/gq.svg | start
+Eritrea | flags/er.svg | start
+Estonia | flags/ee.svg | start
+Eswatini | flags/sz.svg | start
+Ethiopia | flags/et.svg | start
+Falkland Islands | flags/fk.svg | start
+Faroe Islands | flags/fo.svg | start
+Micronesia | flags/fm.svg | start, alias:Federated States of Micronesia
+Fiji | flags/fj.svg | start
+Finland | flags/fi.svg | start
+France | flags/fr.svg | start
+French Guiana | flags/gf.svg | start
+French Polynesia | flags/pf.svg | start
+French Southern Territories | flags/tf.svg | start
+Gabon | flags/ga.svg | start
+Gambia | flags/gm.svg | start
+Georgia | flags/ge.svg | start
+Germany | flags/de.svg | start
+Ghana | flags/gh.svg | start
+Gibraltar | flags/gi.svg | start
+Greece | flags/gr.svg | start
+Greenland | flags/gl.svg | start
+Grenada | flags/gd.svg | start
+Guadeloupe | flags/gp.svg | start
+Guam | flags/gu.svg | start
+Guatemala | flags/gt.svg | start
+Guernsey | flags/gg.svg | start
+Guinea | flags/gn.svg | start
+Guinea-Bissau | flags/gw.svg | start
+Guyana | flags/gy.svg | start
+Haiti | flags/ht.svg | start
+Heard & McDonald Islands | flags/hm.svg | start, alias:Heard Island and McDonald Islands
+Vatican City | flags/va.svg | start, alias:Holy See
+Honduras | flags/hn.svg | start
+Hong Kong SAR China | flags/hk.svg | start, alias:Hong Kong
+Hungary | flags/hu.svg | start
+Iceland | flags/is.svg | start
+India | flags/in.svg | start
+Indonesia | flags/id.svg | start
+Iran | flags/ir.svg | start
+Iraq | flags/iq.svg | start
+Ireland | flags/ie.svg | start
+Isle of Man | flags/im.svg | start
+Israel | flags/il.svg | start
+Italy | flags/it.svg | start
+Jamaica | flags/jm.svg | start
+Japan | flags/jp.svg | start
+Jersey | flags/je.svg | start
+Jordan | flags/jo.svg | start
+Kazakhstan | flags/kz.svg | start
+Kenya | flags/ke.svg | start
+Kiribati | flags/ki.svg | start
+Kosovo | flags/xk.svg | start
+Kuwait | flags/kw.svg | start
+Kyrgyzstan | flags/kg.svg | start
+Laos | flags/la.svg | start
+Latvia | flags/lv.svg | start
+Lebanon | flags/lb.svg | start
+Lesotho | flags/ls.svg | start
+Liberia | flags/lr.svg | start
+Libya | flags/ly.svg | start
+Liechtenstein | flags/li.svg | start
+Lithuania | flags/lt.svg | start
+Luxembourg | flags/lu.svg | start
+Macao SAR China | flags/mo.svg | start, alias:Macau
+Madagascar | flags/mg.svg | start
+Malawi | flags/mw.svg | start
+Malaysia | flags/my.svg | start
+Maldives | flags/mv.svg | start
+Mali | flags/ml.svg | start
+Malta | flags/mt.svg | start
+Marshall Islands | flags/mh.svg | start
+Martinique | flags/mq.svg | start
+Mauritania | flags/mr.svg | start
+Mauritius | flags/mu.svg | start
+Mayotte | flags/yt.svg | start
+Mexico | flags/mx.svg | start
+Moldova | flags/md.svg | start
+Monaco | flags/mc.svg | start
+Mongolia | flags/mn.svg | start
+Montenegro | flags/me.svg | start
+Montserrat | flags/ms.svg | start
+Morocco | flags/ma.svg | start
+Mozambique | flags/mz.svg | start
+Myanmar (Burma) | flags/mm.svg | start, alias:Myanmar
+Namibia | flags/na.svg | start
+Nauru | flags/nr.svg | start
+Nepal | flags/np.svg | start
+Netherlands | flags/nl.svg | start
+New Caledonia | flags/nc.svg | start
+New Zealand | flags/nz.svg | start
+Nicaragua | flags/ni.svg | start
+Niger | flags/ne.svg | start
+Nigeria | flags/ng.svg | start
+Niue | flags/nu.svg | start
+Norfolk Island | flags/nf.svg | start
+North Korea | flags/kp.svg | start
+North Macedonia | flags/mk.svg | start
+Northern Mariana Islands | flags/mp.svg | start
+Norway | flags/no.svg | start
+Oman | flags/om.svg | start
+Pakistan | flags/pk.svg | start
+Palau | flags/pw.svg | start
+Panama | flags/pa.svg | start
+Papua New Guinea | flags/pg.svg | start
+Paraguay | flags/py.svg | start
+Peru | flags/pe.svg | start
+Philippines | flags/ph.svg | start
+Pitcairn Islands | flags/pn.svg | start, alias:Pitcairn
+Poland | flags/pl.svg | start
+Portugal | flags/pt.svg | start
+Puerto Rico | flags/pr.svg | start
+Qatar | flags/qa.svg | start
+Congo - Brazzaville | flags/cg.svg | start, alias:Republic of the Congo
+Romania | flags/ro.svg | start
+Russia | flags/ru.svg | start
+Rwanda | flags/rw.svg | start
+Réunion | flags/re.svg | start
+St. Barthélemy | flags/bl.svg | start, alias:Saint Barthélemy
+St. Helena | flags/sh.svg | start, alias:Saint Helena&comma; Ascension and Tristan da Cunha
+St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts and Nevis
+St. Lucia | flags/lc.svg | start, alias:Saint Lucia
+St. Martin | flags/mf.svg | start, alias:Saint Martin
+St. Pierre & Miquelon | flags/pm.svg | start, alias:Saint Pierre and Miquelon
+St. Vincent & Grenadines | flags/vc.svg | start, alias:Saint Vincent and the Grenadines
+Samoa | flags/ws.svg | start
+San Marino | flags/sm.svg | start
+São Tomé & Príncipe | flags/st.svg | start, alias:Sao Tome and Principe
+Saudi Arabia | flags/sa.svg | start
+Senegal | flags/sn.svg | start
+Serbia | flags/rs.svg | start
+Seychelles | flags/sc.svg | start
+Sierra Leone | flags/sl.svg | start
+Singapore | flags/sg.svg | start
+Sint Maarten | flags/sx.svg | start
+Slovakia | flags/sk.svg | start
+Slovenia | flags/si.svg | start
+Solomon Islands | flags/sb.svg | start
+Somalia | flags/so.svg | start
+South Africa | flags/za.svg | start
+South Georgia & South Sandwich Islands | flags/gs.svg | start, alias:South Georgia and the South Sandwich Islands
+South Korea | flags/kr.svg | start
+South Sudan | flags/ss.svg | start
+Spain | flags/es.svg | start
+Sri Lanka | flags/lk.svg | start
+Palestinian Territories | flags/ps.svg | start, alias:State of Palestine
+Sudan | flags/sd.svg | start
+Suriname | flags/sr.svg | start
+Svalbard & Jan Mayen | flags/sj.svg | start, alias:Svalbard and Jan Mayen
+Sweden | flags/se.svg | start
+Switzerland | flags/ch.svg | start
+Syria | flags/sy.svg | start
+Taiwan | flags/tw.svg | start
+Tajikistan | flags/tj.svg | start
+Tanzania | flags/tz.svg | start
+Thailand | flags/th.svg | start
+Timor-Leste | flags/tl.svg | start
+Togo | flags/tg.svg | start
+Tokelau | flags/tk.svg | start
+Tonga | flags/to.svg | start
+Trinidad & Tobago | flags/tt.svg | start, alias:Trinidad and Tobago
+Tunisia | flags/tn.svg | start
+Turkmenistan | flags/tm.svg | start
+Turks & Caicos Islands | flags/tc.svg | start, alias:Turks and Caicos Islands
+Tuvalu | flags/tv.svg | start
+Turkey | flags/tr.svg | start, alias:Türkiye
+Uganda | flags/ug.svg | start
+Ukraine | flags/ua.svg | start
+United Arab Emirates | flags/ae.svg | start
+United Kingdom | flags/gb.svg | start, alias:UK
+U.S. Outlying Islands | flags/um.svg | start, alias:United States Minor Outlying Islands
+United States | flags/us.svg | start, alias:United States of America, alias:USA
+Uruguay | flags/uy.svg | start
+Uzbekistan | flags/uz.svg | start
+Vanuatu | flags/vu.svg | start
+Venezuela | flags/ve.svg | start
+Vietnam | flags/vn.svg | start
+British Virgin Islands | flags/vg.svg | start, alias:Virgin Islands (British)
+U.S. Virgin Islands | flags/vi.svg | start, alias:Virgin Islands (U.S.)
+Wallis & Futuna | flags/wf.svg | start, alias:Wallis and Futuna
+Western Sahara | flags/eh.svg | start
+Yemen | flags/ye.svg | start
+Zambia | flags/zm.svg | start
+Zimbabwe | flags/zw.svg | start

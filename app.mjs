@@ -14,7 +14,7 @@ let dragging;
 let nextId = 0;
 
 const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
-const recipeKey = (first, second) => [first, second].sort().join('+');
+const recipeKey = (first, second) => JSON.stringify([first, second].sort());
 
 function parseFlags(contents) {
   const entries = new Map();
@@ -22,17 +22,17 @@ function parseFlags(contents) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) return;
     const fields = line.split('|').map(field => field.trim());
-    const [rawCode, name, image, rawTags = ''] = fields;
-    const code = rawCode.toLowerCase();
+    const [name, image, rawTags = ''] = fields;
+    const key = normalize(name);
     const url = image && URL.canParse(image, document.baseURI) ? new URL(image, document.baseURI) : null;
-    if (fields.length > 4 || !/^[a-z]{2}$/.test(code) || !name ||
-        !['http:', 'https:'].includes(url?.protocol) || entries.has(code)) {
-      console.warn(`flags.txt line ${index + 1}: invalid flag or duplicate code`);
+    if (fields.length > 3 || !key ||
+        !['http:', 'https:'].includes(url?.protocol) || entries.has(key)) {
+      console.warn(`flags.txt line ${index + 1}: invalid flag or duplicate country name`);
       return;
     }
     const tags = rawTags.split(',').map(tag => tag.trim().replaceAll('&comma;', ',')).filter(Boolean);
     const names = tags.filter(tag => /^alias:/i.test(tag)).map(tag => tag.slice(6).trim()).filter(Boolean);
-    entries.set(code, {code, name, image: url.href, tags, names});
+    entries.set(key, {key, name, image: url.href, tags, names});
   });
   return [...entries.values()];
 }
@@ -42,12 +42,12 @@ function parseRecipes(contents) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) return;
     const parts = line.match(/^([^+=]+)\+([^+=]+)=([^+=]+)$/);
-    const codes = parts?.slice(1).map(name => aliases.get(normalize(name)));
-    if (!codes?.every(Boolean)) {
+    const keys = parts?.slice(1).map(name => aliases.get(normalize(name)));
+    if (!keys?.every(Boolean)) {
       console.warn(`recipes.txt line ${index + 1}: invalid recipe or unknown flag`);
       return;
     }
-    const [first, second, result] = codes;
+    const [first, second, result] = keys;
     recipes.set(recipeKey(first, second), result);
   });
 }
@@ -67,7 +67,7 @@ function flagButton(country, className) {
   return button;
 }
 
-function dragHandle(button, code, source) {
+function dragHandle(button, key, source) {
   button.addEventListener('pointerdown', event => {
     if (dragging || !event.isPrimary || event.button !== 0) return;
     // Leave the rest of the catalog row available for touch scrolling.
@@ -77,7 +77,7 @@ function dragHandle(button, code, source) {
     const bounds = image.getBoundingClientRect();
     const anchor = (point, start, size) => Math.max(0, Math.min(1, (point - start) / size));
     dragging = {
-      pointerId: event.pointerId, button, code, source, image,
+      pointerId: event.pointerId, button, key, source, image,
       startX: event.clientX, startY: event.clientY,
       anchorX: anchor(event.clientX, bounds.left, bounds.width),
       anchorY: anchor(event.clientY, bounds.top, bounds.height)
@@ -93,7 +93,7 @@ function renderCatalog() {
   const query = normalize(search.value);
   let count = 0;
   for (const row of list.children) {
-    row.hidden = !available.has(row.dataset.code) || !row.dataset.search.includes(query);
+    row.hidden = !available.has(row.dataset.key) || !row.dataset.search.includes(query);
     if (!row.hidden) count++;
   }
   results.textContent = count === 0 ? 'No matching flags' : `${count} ${count === 1 ? 'flag' : 'flags'}`;
@@ -111,15 +111,15 @@ function place(tile, x, y) {
   tile.button.style.top = `${tile.y * 100}%`;
 }
 
-function addTile(code, position) {
+function addTile(key, position) {
   const id = String(++nextId);
-  const button = flagButton(countries.get(code), 'tile');
-  const tile = {id, code, button};
-  dragHandle(button, code, tile);
+  const button = flagButton(countries.get(key), 'tile');
+  const tile = {id, key, button};
+  dragHandle(button, key, tile);
   button.addEventListener('dblclick', () => {
-    const copy = addTile(code, landingNear(tile));
+    const copy = addTile(key, landingNear(tile));
     settle(copy, {x: tile.x, y: tile.y, scale: 1}, true);
-    status.textContent = `Duplicated ${countries.get(code).name}.`;
+    status.textContent = `Duplicated ${countries.get(key).name}.`;
   });
   tiles.set(id, tile);
   board.append(button);
@@ -171,14 +171,14 @@ function settle(tile, drop, bounced = false) {
   );
 }
 
-function revealCombination(result, sourceCode, targetCode, drop) {
+function revealCombination(result, sourceKey, targetKey, drop) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dx = (drop.x - result.x) * board.clientWidth;
   const dy = (drop.y - result.y) * board.clientHeight;
   const mergeDuration = 150;
-  for (const [code, x, y, scale] of [[targetCode, 0, 0, 1], [sourceCode, dx, dy, drop.scale]]) {
+  for (const [key, x, y, scale] of [[targetKey, 0, 0, 1], [sourceKey, dx, dy, drop.scale]]) {
     const image = document.createElement('img');
-    image.src = countries.get(code).image;
+    image.src = countries.get(key).image;
     image.alt = '';
     image.className = 'merge-flag';
     image.style.left = `${result.x * 100}%`;
@@ -198,24 +198,24 @@ function revealCombination(result, sourceCode, targetCode, drop) {
   ], {delay: 105, duration: 270, easing: 'ease-out', fill: 'backwards'});
 }
 
-function combine(source, target, sourceCode, drop) {
-  const result = recipes.get(recipeKey(sourceCode, target.code));
+function combine(source, target, sourceKey, drop) {
+  const result = recipes.get(recipeKey(sourceKey, target.key));
   if (!result) {
     const landing = landingNear(target, source);
-    const tile = source ?? addTile(sourceCode, landing);
+    const tile = source ?? addTile(sourceKey, landing);
     if (source) place(tile, landing.x, landing.y);
     settle(tile, drop, true);
-    status.textContent = `No recipe for ${countries.get(sourceCode).name} + ${countries.get(target.code).name}.`;
+    status.textContent = `No recipe for ${countries.get(sourceKey).name} + ${countries.get(target.key).name}.`;
     return;
   }
   removeTile(source);
   removeTile(target);
-  revealCombination(addTile(result, target), sourceCode, target.code, drop);
+  revealCombination(addTile(result, target), sourceKey, target.key, drop);
   if (!available.has(result)) {
     available.add(result);
     renderCatalog();
   }
-  status.textContent = `${countries.get(sourceCode).name} + ${countries.get(target.code).name} = ${countries.get(result).name}`;
+  status.textContent = `${countries.get(sourceKey).name} + ${countries.get(target.key).name} = ${countries.get(result).name}`;
 }
 
 function updateDrag(event) {
@@ -321,7 +321,7 @@ document.addEventListener('pointerup', event => {
     return;
   }
   const {inside, x, y} = updateDrag(event);
-  const {source, code, target, preview, anchorX, anchorY} = dragging;
+  const {source, key, target, preview, anchorX, anchorY} = dragging;
   const scale = Number.parseFloat(getComputedStyle(preview.firstElementChild).scale) || 1;
   const drop = {
     x: x + (.5 - anchorX) * preview.offsetWidth * (scale - 1) / board.clientWidth,
@@ -332,12 +332,12 @@ document.addEventListener('pointerup', event => {
   endDrag();
   if (!inside) {
     removeTile(source);
-    if (source) status.textContent = `Removed ${countries.get(code).name}.`;
+    if (source) status.textContent = `Removed ${countries.get(key).name}.`;
     syncBoard();
   } else if (target) {
-    combine(source, target, code, drop);
+    combine(source, target, key, drop);
   } else {
-    const tile = source ?? addTile(code, {x, y});
+    const tile = source ?? addTile(key, {x, y});
     if (source) place(tile, x, y);
     settle(tile, drop);
     status.textContent = '';
@@ -390,20 +390,20 @@ async function initialize() {
   if (!entries.length) throw new Error('flags.txt contains no valid flags');
   entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   for (const country of entries) {
-    countries.set(country.code, country);
-    if (country.tags.some(tag => normalize(tag) === 'start')) available.add(country.code);
-    for (const alias of [country.code, country.name, ...country.names]) {
-      aliases.set(normalize(alias), country.code);
+    countries.set(country.key, country);
+    if (country.tags.some(tag => normalize(tag) === 'start')) available.add(country.key);
+    for (const alias of [country.name, ...country.names]) {
+      aliases.set(normalize(alias), country.key);
     }
   }
   const fragment = document.createDocumentFragment();
   for (const country of entries) {
     const row = document.createElement('li');
-    row.dataset.code = country.code;
+    row.dataset.key = country.key;
     const searchableTags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
-    row.dataset.search = [country.code, country.name, ...country.names, ...searchableTags].map(normalize).join(' ');
+    row.dataset.search = [country.name, ...country.names, ...searchableTags].map(normalize).join(' ');
     const button = flagButton(country, 'flag-row');
-    dragHandle(button, country.code);
+    dragHandle(button, country.key);
     row.append(button);
     fragment.append(row);
   }
