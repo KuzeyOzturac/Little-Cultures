@@ -70,3 +70,4 @@ India + Netherlands = Indonesia
 Norway + Scotland = Isle of Man
 Somalia + UK = Somaliland
 Jamaica + UK = Cayman Islands
+Micronesia + UK = Kiribati
