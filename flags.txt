@@ -59,7 +59,7 @@ Curaçao | flags/cw.svg | alias:Curacao
 Cyprus | flags/cy.svg | start
 Czechia | flags/cz.svg | start, alias:Czech Republic
 Ivory Coast | flags/ci.svg | start, alias:Côte d'Ivoire
-Democratic Republic of the Congo | flags/cd.svg | start, alias:Congo-Kinshasa, alias:DR Congo, alias:DRC, alias:Congo, alias:Zaire
+Democratic Republic of the Congo | flags/cd.svg | start, alias:Congo-Kinshasa, alias:DR Congo, alias:DRC, alias:Zaire
 Denmark | flags/dk.svg | start
 Djibouti | flags/dj.svg | start
 Dominica | flags/dm.svg | start
@@ -180,7 +180,7 @@ Poland | flags/pl.svg | start
 Portugal | flags/pt.svg | start
 Puerto Rico | flags/pr.svg | start
 Qatar | flags/qa.svg | start
-Congo - Brazzaville | flags/cg.svg | start, alias:Republic of the Congo
+Republic of the Congo | flags/cg.svg | start, alias:Congo-Brazzaville
 Romania | flags/ro.svg | start
 Russia | flags/ru.svg | start
 Rwanda | flags/rw.svg | start
