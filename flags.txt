@@ -261,3 +261,5 @@ Sardinia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Sard
 Sicily | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Sicily.svg/1280px-Flag_of_Sicily.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
 Quebec | https://upload.wikimedia.org/wikipedia/commons/5/5f/Flag_of_Quebec.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original |
 Alaska | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Alaska.svg/1280px-Flag_of_Alaska.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Artsakh | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Artsakh.svg/3840px-Flag_of_Artsakh.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Nagorno-Karabakh
+Nakhchivan | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Unofficial_flag_of_Nakhchivan_%281991-1993%29.svg/1280px-Unofficial_flag_of_Nakhchivan_%281991-1993%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail |
