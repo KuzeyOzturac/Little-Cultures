@@ -46,3 +46,4 @@ Guinea + Portugal = Guinea-Bissau
 Slovakia + Mongolia = Hungary
 Moldova + Turkey = Gagauzia
 Moldova + Russia = Transnistria
+Ukraine + Turkey = Crimea
