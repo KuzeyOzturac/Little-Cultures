@@ -57,3 +57,4 @@ Corsica + Italy = Sardinia
 Malta + Italy = Sicily
 Canada + France = Quebec
 Russia + USA = Alaska
+Denmark + UK = Faroe Islands
