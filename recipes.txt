@@ -108,3 +108,4 @@ Greenland + Norway = Svalbard and Jan Mayen
 Syria + Israel = Suwayda
 Tajikistan + Afghanistan = Gorno-Badakhshan
 Kazakhstan + Uzbekistan = Karakalpakstan
+Tanzania + Oman = Zanzibar
