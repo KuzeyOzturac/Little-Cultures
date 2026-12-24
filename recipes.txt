@@ -3,4 +3,4 @@ Greece + Mongolia = Turkey
 Turkey + Iran = Azerbaijan
 Greece + Turkey = Cyprus
 Italy + Tunisia = Malta
-Bulgaria + Serbia = Macedonia
+Bulgaria + Serbia = North Macedonia
