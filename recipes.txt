@@ -36,3 +36,4 @@ France + Antarctica = French Southern Territories
 Senegal + UK = Gambia
 UK + Spain = Gibraltar
 Nigeria + Vatican = Biafra
+Sudan + Vatican = South Sudan
