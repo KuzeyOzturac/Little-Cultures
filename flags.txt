@@ -164,7 +164,7 @@ Nigeria | flags/ng.svg | start
 Niue | flags/nu.svg | start
 Norfolk Island | flags/nf.svg | start
 North Korea | flags/kp.svg | start
-North Macedonia | flags/mk.svg | start
+North Macedonia | flags/mk.svg | start, alias:Macedonia
 Northern Mariana Islands | flags/mp.svg | start
 Norway | flags/no.svg | start
 Oman | flags/om.svg | start
