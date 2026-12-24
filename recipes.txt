@@ -32,6 +32,7 @@ France + Somalia = Djibouti
 Italy + Ethiopia = Eritrea
 China + Korea = North Korea
 France + Guyana = French Guiana
+Netherlands + Guyana = Suriname
 France + Antarctica = French Southern Territories
 Senegal + UK = Gambia
 UK + Spain = Gibraltar
