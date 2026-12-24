@@ -121,9 +121,12 @@ function landingNear(target) {
     }
   }
   candidates.sort((a, b) => a.distance - b.distance);
-  const overlaps = (position, tile) =>
-    Math.abs(position.x - tile.x) < width && Math.abs(position.y - tile.y) < height;
-  return candidates.find(position => [...tiles.values()].every(tile => !overlaps(position, tile)))
+  const overlaps = (position, tile, gap = 0) =>
+    Math.abs(position.x - tile.x) < width + gap / board.clientWidth &&
+    Math.abs(position.y - tile.y) < height + gap / board.clientHeight;
+  const occupied = [...tiles.values()];
+  return candidates.find(position => occupied.every(tile => !overlaps(position, tile, 24)))
+    ?? candidates.find(position => occupied.every(tile => !overlaps(position, tile)))
     ?? candidates.find(position => !overlaps(position, target))
     ?? candidates.at(-1);
 }
