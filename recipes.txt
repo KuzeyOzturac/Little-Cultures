@@ -74,3 +74,5 @@ Micronesia + UK = Kiribati
 Iraq + UK = Kuwait
 Lithuania + Russia = Belarus
 Mozambique + Saudi Arabia = Comoros
+Mozambique + Indonesia = Madagascar
+Madagascar + Saudi Arabia = Comoros
