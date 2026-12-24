@@ -7,3 +7,5 @@ Italy + Tunisia = Malta
 Bulgaria + Serbia = North Macedonia
 Serbia + Albania = Kosovo
 Israel + Jordan = Palestine
+United Kingdom + China = Hong Kong
+Portugal + China = Macau
