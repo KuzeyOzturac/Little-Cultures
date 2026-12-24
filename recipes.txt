@@ -114,3 +114,4 @@ New Zealand + American Samoa = Tokelau
 Ghana + France = Togo
 India + Venezuela = Trinidad & Tobago
 India + Guyana = Trinidad & Tobago
+Bermuda + Turkey = Turks & Caicos Islands
