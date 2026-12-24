@@ -230,7 +230,7 @@ Tonga | flags/to.svg | start
 Trinidad & Tobago | flags/tt.svg | start, alias:Trinidad and Tobago
 Tunisia | flags/tn.svg | start
 Turkmenistan | flags/tm.svg | start
-Turks & Caicos Islands | flags/tc.svg | start, alias:Turks and Caicos Islands
+Turks & Caicos Islands | flags/tc.svg | alias:Turks and Caicos Islands
 Tuvalu | flags/tv.svg | start
 Turkey | flags/tr.svg | start, alias:Türkiye, alias:Turkiye
 Uganda | flags/ug.svg | start
