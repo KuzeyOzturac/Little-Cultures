@@ -21,3 +21,4 @@ Sweden + Finland = Aland
 USA + Samoa = American Samoa
 France + Spain = Andorra
 Mexico + UK = Belize
+France + Sudan = Mali
