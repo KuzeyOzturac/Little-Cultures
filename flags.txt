@@ -207,7 +207,7 @@ Slovenia | flags/si.svg | start
 Solomon Islands | flags/sb.svg | start
 Somalia | flags/so.svg | start
 South Africa | flags/za.svg | start
-South Georgia & South Sandwich Islands | flags/gs.svg | start, alias:South Georgia and the South Sandwich Islands
+South Georgia & South Sandwich Islands | flags/gs.svg | alias:South Georgia and the South Sandwich Islands
 South Korea | flags/kr.svg | start, alias:Korea
 South Sudan | flags/ss.svg | start
 Spain | flags/es.svg | start
