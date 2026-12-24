@@ -95,3 +95,5 @@ Yemen + UK = South Yemen
 Mongolia + Russia = Tuva + Buryatia + Kalmykia
 Indonesia + Australia = Papua New Guinea
 Indonesia + Portugal = Timor Leste
+Republic of the Congo + Belgium = DRC
+DRC + France = Republic of the Congo
