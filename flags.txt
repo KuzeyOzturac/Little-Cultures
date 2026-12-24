@@ -151,11 +151,11 @@ Montenegro | flags/me.svg | start
 Montserrat | flags/ms.svg | start
 Morocco | flags/ma.svg | start
 Mozambique | flags/mz.svg | start
-Myanmar (Burma) | flags/mm.svg | start, alias:Myanmar
+Myanmar | flags/mm.svg | start, alias:Burma
 Namibia | flags/na.svg | start
 Nauru | flags/nr.svg | start
 Nepal | flags/np.svg | start
-Netherlands | flags/nl.svg | start
+Netherlands | flags/nl.svg | start, alias: Holland
 New Caledonia | flags/nc.svg | start
 New Zealand | flags/nz.svg | start
 Nicaragua | flags/ni.svg | start
