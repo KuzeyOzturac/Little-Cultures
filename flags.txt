@@ -29,7 +29,7 @@ Bermuda | flags/bm.svg | start
 Bhutan | flags/bt.svg | start
 Bolivia | flags/bo.svg | start
 Caribbean Netherlands | flags/bq.svg | start, alias:Bonaire&comma; Sint Eustatius and Saba
-Bosnia & Herzegovina | flags/ba.svg | start, alias:Bosnia and Herzegovina
+Bosnia & Herzegovina | flags/ba.svg | start, alias:Bosnia and Herzegovina, alias:Bosnia
 Botswana | flags/bw.svg | start
 Bouvet Island | flags/bv.svg | start
 Brazil | flags/br.svg | start
