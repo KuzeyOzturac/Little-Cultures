@@ -117,3 +117,4 @@ India + Guyana = Trinidad & Tobago
 Bermuda + Turkey = Turks & Caicos Islands
 Kenya + Israel = Uganda
 Brazil + Argentina = Uruguay
+France + Samoa = Wallis & Futuna
