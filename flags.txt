@@ -5,7 +5,7 @@ Afghanistan | flags/af.svg | start
 Åland | flags/ax.svg | alias:Aland Islands, alias:Aland
 Albania | flags/al.svg | start
 Algeria | flags/dz.svg | start
-American Samoa | flags/as.svg | start
+American Samoa | flags/as.svg |
 Andorra | flags/ad.svg | start
 Angola | flags/ao.svg | start
 Anguilla | flags/ai.svg | start
