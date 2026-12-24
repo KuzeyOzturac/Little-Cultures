@@ -59,3 +59,5 @@ Canada + France = Quebec
 Russia + USA = Alaska
 Denmark + UK = Faroe Islands
 Armenia + Azerbaijan = Artsakh + Nakhchivan
+Russia + Georgia = South Ossetia + Abkhazia
+Turkey + Georgia = Adjara
