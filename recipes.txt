@@ -65,3 +65,5 @@ Abkhazia + Russia = Adygea + Karachay-Cherkessia + Kabardino-Balkaria
 South Ossetia + Russia = North Ossetia
 Malaysia + China = Singapore
 Ireland + UK = Northern Ireland + Scotland + Wales
+Malaysia + Netherlands = Indonesia
+India + Netherlands = Indonesia
