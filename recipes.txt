@@ -9,3 +9,5 @@ Serbia + Albania = Kosovo
 Israel + Jordan = Palestine
 United Kingdom + China = Hong Kong
 Portugal + China = Macau
+Afghanistan + India = Pakistan + Bangladesh
+Turkey + Serbia = Bosnia
