@@ -28,12 +28,12 @@ Benin | flags/bj.svg | start
 Bermuda | flags/bm.svg | start
 Bhutan | flags/bt.svg | start
 Bolivia | flags/bo.svg | start
-Caribbean Netherlands | flags/bq.svg | start, alias:Bonaire&comma; Sint Eustatius and Saba
+Caribbean Netherlands | flags/bq.svg | alias:Bonaire, alias:Sint Eustatius, alias:Saba, alias:BES Islands, alias:BES
 Bosnia & Herzegovina | flags/ba.svg | start, alias:Bosnia and Herzegovina, alias:Bosnia
 Botswana | flags/bw.svg | start
-Bouvet Island | flags/bv.svg | start
+Bouvet Island | flags/bv.svg |
 Brazil | flags/br.svg | start
-British Indian Ocean Territory | flags/io.svg | start
+British Indian Ocean Territory | flags/io.svg |
 Brunei | flags/bn.svg | start, alias:Brunei Darussalam
 Bulgaria | flags/bg.svg | start
 Burkina Faso | flags/bf.svg | start
@@ -42,24 +42,24 @@ Cape Verde | flags/cv.svg | start, alias:Cabo Verde
 Cambodia | flags/kh.svg | start
 Cameroon | flags/cm.svg | start
 Canada | flags/ca.svg | start
-Cayman Islands | flags/ky.svg | start
+Cayman Islands | flags/ky.svg |
 Central African Republic | flags/cf.svg | start
 Chad | flags/td.svg | start
 Chile | flags/cl.svg | start
 China | flags/cn.svg | start
-Christmas Island | flags/cx.svg | start
-Cocos (Keeling) Islands | flags/cc.svg | start
+Christmas Island | flags/cx.svg |
+Cocos Islands | flags/cc.svg | alias:Keeling Islands
 Colombia | flags/co.svg | start
 Comoros | flags/km.svg | start
-Cook Islands | flags/ck.svg | start
+Cook Islands | flags/ck.svg |
 Costa Rica | flags/cr.svg | start
 Croatia | flags/hr.svg | start
 Cuba | flags/cu.svg | start
-Curaçao | flags/cw.svg | start
+Curaçao | flags/cw.svg | alias:Curacao
 Cyprus | flags/cy.svg | start
 Czechia | flags/cz.svg | start, alias:Czech Republic
-Côte d’Ivoire | flags/ci.svg | start, alias:Côte d'Ivoire
-Congo - Kinshasa | flags/cd.svg | start, alias:Democratic Republic of the Congo
+Ivory Coast | flags/ci.svg | start, alias:Côte d'Ivoire
+Democratic Republic of the Congo | flags/cd.svg | start, alias:Congo-Kinshasa, alias:DR Congo, alias:DRC, alias:Congo, alias:Zaire
 Denmark | flags/dk.svg | start
 Djibouti | flags/dj.svg | start
 Dominica | flags/dm.svg | start
@@ -163,7 +163,7 @@ Niger | flags/ne.svg | start
 Nigeria | flags/ng.svg | start
 Niue | flags/nu.svg | start
 Norfolk Island | flags/nf.svg | start
-North Korea | flags/kp.svg | start
+North Korea | flags/kp.svg |
 North Macedonia | flags/mk.svg | start, alias:Macedonia
 Northern Mariana Islands | flags/mp.svg | start
 Norway | flags/no.svg | start
@@ -208,7 +208,7 @@ Solomon Islands | flags/sb.svg | start
 Somalia | flags/so.svg | start
 South Africa | flags/za.svg | start
 South Georgia & South Sandwich Islands | flags/gs.svg | start, alias:South Georgia and the South Sandwich Islands
-South Korea | flags/kr.svg | start
+South Korea | flags/kr.svg | start, alias:Korea
 South Sudan | flags/ss.svg | start
 Spain | flags/es.svg | start
 Sri Lanka | flags/lk.svg | start
