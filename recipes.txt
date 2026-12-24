@@ -100,3 +100,4 @@ DRC + France = Republic of the Congo
 Romania + India = Romanestan
 Angola + UK = St. Helena
 Madagascar + France = Reunion
+Equatorial Guinea + Portugal = São Tomé & Príncipe
