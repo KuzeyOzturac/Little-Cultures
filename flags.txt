@@ -256,3 +256,7 @@ Biafra | https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnfmYZuWvjdsLtnDS
 Gagauzia | https://upload.wikimedia.org/wikipedia/commons/6/69/Flag_of_Gagauzia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | 
 Transnistria | https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Transnistria_%28state%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Pridnestrovian Moldavian Republic, alias:Pridnestrovie, alias:PMR
 Crimea | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_the_Crimean_Tatar_people.svg/1920px-Flag_of_the_Crimean_Tatar_people.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240803131132 |
+Corsica | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_Corsica.svg/1280px-Flag_of_Corsica.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Sardinia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Sardinia.svg/1280px-Flag_of_Sardinia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Sicily | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Sicily.svg/1280px-Flag_of_Sicily.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Quebec | https://upload.wikimedia.org/wikipedia/commons/5/5f/Flag_of_Quebec.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original |
