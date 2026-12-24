@@ -109,3 +109,5 @@ Syria + Israel = Suwayda
 Tajikistan + Afghanistan = Gorno-Badakhshan
 Kazakhstan + Uzbekistan = Karakalpakstan
 Tanzania + Oman = Zanzibar
+New Zealand + Samoa = Tokelau
+New Zealand + American Samoa = Tokelau
