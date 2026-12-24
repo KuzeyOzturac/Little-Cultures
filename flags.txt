@@ -212,7 +212,7 @@ South Korea | flags/kr.svg | start
 South Sudan | flags/ss.svg | start
 Spain | flags/es.svg | start
 Sri Lanka | flags/lk.svg | start
-Palestinian Territories | flags/ps.svg | start, alias:State of Palestine
+Palestine | flags/ps.svg | alias:Palestinian Territories
 Sudan | flags/sd.svg | start
 Suriname | flags/sr.svg | start
 Svalbard & Jan Mayen | flags/sj.svg | start, alias:Svalbard and Jan Mayen
