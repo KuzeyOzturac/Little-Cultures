@@ -190,7 +190,7 @@ St. Helena | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Sa
 St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts, alias:Nevis
 St. Lucia | flags/lc.svg | start, alias:Saint Lucia
 St. Martin | flags/mf.svg | alias:Saint Martin
-St. Pierre & Miquelon | flags/pm.svg | alias:Saint Pierre and Miquelon
+St. Pierre & Miquelon | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_Saint-Pierre_and_Miquelon.svg/3840px-Flag_of_Saint-Pierre_and_Miquelon.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Saint Pierre and Miquelon
 St. Vincent & Grenadines | flags/vc.svg | start, alias:Saint Vincent and the Grenadines
 Samoa | flags/ws.svg | start
 San Marino | flags/sm.svg | start
