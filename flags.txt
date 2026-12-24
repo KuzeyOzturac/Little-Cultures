@@ -252,4 +252,7 @@ Yemen | flags/ye.svg | start
 Zambia | flags/zm.svg | start
 Zimbabwe | flags/zw.svg | start
 Northern Cyprus | https://upload.wikimedia.org/wikipedia/commons/1/1e/Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Turkish Republic of Northern Cyprus
-Biafra | https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnfmYZuWvjdsLtnDSt6J8i3rLTDXmh2GQYEcik8hLcTA&s=10
+Biafra | https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnfmYZuWvjdsLtnDSt6J8i3rLTDXmh2GQYEcik8hLcTA&s=10 |
+Gagauzia | https://upload.wikimedia.org/wikipedia/commons/6/69/Flag_of_Gagauzia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | 
+Transnistria | https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Transnistria_%28state%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Pridnestrovian Moldavian Republic, alias:Pridnestrovie, alias:PMR
+Crimea | https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Crimea.svg/3840px-Flag_of_Crimea.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail
