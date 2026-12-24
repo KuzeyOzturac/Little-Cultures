@@ -41,14 +41,15 @@ function parseRecipes(contents) {
   contents.split(/\r?\n/).forEach((raw, index) => {
     const line = raw.trim();
     if (!line || line.startsWith('#')) return;
-    const parts = line.match(/^([^+=]+)\+([^+=]+)=([^+=]+)$/);
-    const keys = parts?.slice(1).map(name => aliases.get(normalize(name)));
+    const parts = line.match(/^([^+=]+)\+([^+=]+)=([^=]+)$/);
+    const names = parts && [parts[1], parts[2], ...parts[3].split('+')];
+    const keys = names?.map(name => aliases.get(normalize(name)));
     if (!keys?.every(Boolean)) {
       console.warn(`recipes.txt line ${index + 1}: invalid recipe or unknown flag`);
       return;
     }
-    const [first, second, result] = keys;
-    recipes.set(recipeKey(first, second), result);
+    const [first, second, ...results] = keys;
+    recipes.set(recipeKey(first, second), results);
   });
 }
 
@@ -199,8 +200,8 @@ function revealCombination(result, sourceKey, targetKey, drop) {
 }
 
 function combine(source, target, sourceKey, drop) {
-  const result = recipes.get(recipeKey(sourceKey, target.key));
-  if (!result) {
+  const results = recipes.get(recipeKey(sourceKey, target.key));
+  if (!results) {
     const landing = landingNear(target, source);
     const tile = source ?? addTile(sourceKey, landing);
     if (source) place(tile, landing.x, landing.y);
@@ -210,12 +211,19 @@ function combine(source, target, sourceKey, drop) {
   }
   removeTile(source);
   removeTile(target);
-  revealCombination(addTile(result, target), sourceKey, target.key, drop);
-  if (!available.has(result)) {
-    available.add(result);
+  const [first, ...extras] = results;
+  const origin = addTile(first, target);
+  revealCombination(origin, sourceKey, target.key, drop);
+  for (const key of extras) {
+    const tile = addTile(key, landingNear(origin));
+    settle(tile, {x: origin.x, y: origin.y, scale: 1}, true);
+  }
+  if (results.some(key => !available.has(key))) {
+    for (const key of results) available.add(key);
     renderCatalog();
   }
-  status.textContent = `${countries.get(sourceKey).name} + ${countries.get(target.key).name} = ${countries.get(result).name}`;
+  const resultNames = results.map(key => countries.get(key).name).join(' + ');
+  status.textContent = `${countries.get(sourceKey).name} + ${countries.get(target.key).name} = ${resultNames}`;
 }
 
 function updateDrag(event) {
