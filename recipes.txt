@@ -38,3 +38,4 @@ UK + Spain = Gibraltar
 Nigeria + Vatican = Biafra
 Sudan + Vatican = South Sudan
 Denmark + Canada = Greenland
+Philippines + USA = Guam
