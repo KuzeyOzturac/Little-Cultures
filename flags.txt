@@ -186,7 +186,7 @@ Russia | flags/ru.svg | start
 Rwanda | flags/rw.svg | start
 Réunion | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_R%C3%A9union_%28unofficial%29.svg/3840px-Flag_of_R%C3%A9union_%28unofficial%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Reunion
 St. Barthélemy | flags/bl.svg | alias:Saint Barthélemy, alias:St. Barthelemy, alias:Saint Barthelemy
-St. Helena | flags/sh.svg | alias:Saint Helena, alias:Ascension, alias:Tristan da Cunha
+St. Helena | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Saint_Helena.svg/3840px-Flag_of_Saint_Helena.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Saint Helena, alias:Ascension, alias:Tristan da Cunha
 St. Kitts & Nevis | flags/kn.svg | start, alias:Saint Kitts, alias:Nevis
 St. Lucia | flags/lc.svg | start, alias:Saint Lucia
 St. Martin | flags/mf.svg | alias:Saint Martin
