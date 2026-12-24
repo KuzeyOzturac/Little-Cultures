@@ -80,3 +80,5 @@ Sri Lanka + Saudi Arabia = Maldives
 Morocco + Mauritania = Western Sahara
 Morocco + Spain = Western Sahara
 India + France = Mauritius
+Comoros + France = Mayotte
+South Africa + Germany = Namibia
