@@ -6,6 +6,7 @@ const list = document.querySelector('#flags');
 const cleanup = document.querySelector('#cleanup');
 const results = document.querySelector('#results');
 const status = document.querySelector('#status');
+const flagName = document.querySelector('#flag-name');
 
 const countries = new Map();
 const tiles = new Map();
@@ -13,6 +14,7 @@ const recipes = new Map();
 const aliases = new Map();
 const available = new Set();
 let dragging;
+let namedFlag;
 let nextId = 0;
 
 const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
@@ -70,11 +72,34 @@ function flagButton(country, className) {
   return button;
 }
 
+function hideFlagName() {
+  namedFlag = undefined;
+  flagName.classList.remove('visible');
+}
+
+function showFlagName(button) {
+  if (dragging || button.disabled) return;
+  namedFlag = button;
+  flagName.textContent = button.getAttribute('aria-label');
+  const flag = button.getBoundingClientRect();
+  const bounds = board.getBoundingClientRect();
+  const gap = 8;
+  const half = flagName.offsetWidth / 2;
+  const x = Math.max(bounds.left + half + gap,
+    Math.min(bounds.right - half - gap, (flag.left + flag.right) / 2));
+  const above = flag.top - flagName.offsetHeight - gap;
+  const y = above >= bounds.top + gap ? above : flag.bottom + gap;
+  flagName.style.left = `${x}px`;
+  flagName.style.top = `${y}px`;
+  flagName.classList.add('visible');
+}
+
 function dragHandle(button, key, source) {
   button.addEventListener('pointerdown', event => {
     if (dragging || !event.isPrimary || event.button !== 0) return;
     // Leave the rest of the catalog row available for touch scrolling.
     if (!source && event.pointerType !== 'mouse' && event.target.tagName !== 'IMG') return;
+    hideFlagName();
     button.getAnimations().forEach(animation => animation.cancel());
     const image = button.querySelector('img');
     const bounds = image.getBoundingClientRect();
@@ -120,6 +145,17 @@ function addTile(key, position) {
   const button = flagButton(countries.get(key), 'tile');
   const tile = {id, key, button};
   dragHandle(button, key, tile);
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch' && event.buttons === 0) showFlagName(button);
+  });
+  button.addEventListener('focus', () => {
+    if (button.matches(':focus-visible')) showFlagName(button);
+  });
+  for (const event of ['pointerleave', 'blur']) {
+    button.addEventListener(event, () => {
+      if (namedFlag === button) hideFlagName();
+    });
+  }
   button.addEventListener('dblclick', () => {
     const copy = addTile(key, landingNear(tile));
     settle(copy, {x: tile.x, y: tile.y, scale: 1}, true);
@@ -134,6 +170,7 @@ function addTile(key, position) {
 
 function removeTile(tile) {
   if (!tile) return;
+  if (namedFlag === tile.button) hideFlagName();
   tile.button.remove();
   tiles.delete(tile.id);
 }
@@ -358,15 +395,28 @@ document.addEventListener('pointerup', event => {
 document.addEventListener('pointercancel', event => {
   if (event.pointerId === dragging?.pointerId) cancelDrag();
 });
-window.addEventListener('blur', cancelDrag);
+window.addEventListener('blur', () => {
+  hideFlagName();
+  cancelDrag();
+});
 
 new ResizeObserver(() => {
+  hideFlagName();
   for (const tile of tiles.values()) place(tile, tile.x, tile.y);
 }).observe(board);
 
 cleanup.addEventListener('click', () => {
   endDrag();
+  hideFlagName();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    cleanup.querySelector('svg').animate([
+      {transform: 'rotate(0)'},
+      {transform: 'translateX(-2px) rotate(-24deg)', offset: .24},
+      {transform: 'translateX(4px) rotate(28deg)', offset: .66},
+      {transform: 'rotate(0)'}
+    ], {duration: 400, easing: 'ease-in-out'});
+  }
   for (const tile of tiles.values()) {
     if (reducedMotion) {
       removeTile(tile);

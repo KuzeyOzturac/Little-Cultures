@@ -63,6 +63,28 @@ main {
   overflow: hidden;
   background: var(--canvas);
 }
+#flag-name {
+  position: fixed;
+  z-index: 2;
+  max-width: min(240px, calc(100vw - 24px));
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--control);
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px) scale(.97);
+  transition: opacity 100ms ease, transform 150ms ease;
+}
+#flag-name.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition-delay: 200ms;
+}
 .catalog-tools { display: flex; align-items: center; padding: 12px; }
 #search-panel {
   display: grid;
@@ -105,5 +127,5 @@ main {
   #cleanup { top: 12px; left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .icon-button, #search-panel { transition: none; }
+  .icon-button, #search-panel, #flag-name { transition: none; }
 }
