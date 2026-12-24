@@ -72,3 +72,4 @@ Somalia + UK = Somaliland
 Jamaica + UK = Cayman Islands
 Micronesia + UK = Kiribati
 Iraq + UK = Kuwait
+Lithuania + Russia = Belarus
