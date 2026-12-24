@@ -95,6 +95,11 @@ function addTile(code, position) {
   const button = flagButton(countries.get(code), 'tile');
   const tile = {id, code, button};
   dragHandle(button, code, tile);
+  button.addEventListener('dblclick', () => {
+    const copy = addTile(code, landingNear(tile));
+    settle(copy, {x: tile.x, y: tile.y, scale: 1}, true);
+    status.textContent = `Duplicated ${countries.get(code).name}.`;
+  });
   tiles.set(id, tile);
   board.append(button);
   place(tile, position.x, position.y);
