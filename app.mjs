@@ -1,5 +1,7 @@
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
+const searchToggle = document.querySelector('#search-toggle');
+const searchPanel = document.querySelector('#search-panel');
 const list = document.querySelector('#flags');
 const cleanup = document.querySelector('#cleanup');
 const results = document.querySelector('#results');
@@ -97,7 +99,8 @@ function renderCatalog() {
     row.hidden = !available.has(row.dataset.key) || !row.dataset.search.includes(query);
     if (!row.hidden) count++;
   }
-  results.textContent = count === 0 ? 'No matching flags' : `${count} ${count === 1 ? 'flag' : 'flags'}`;
+  results.hidden = count > 0;
+  results.textContent = count ? '' : 'No matching flags';
 }
 
 function syncBoard() {
@@ -380,7 +383,27 @@ cleanup.addEventListener('click', () => {
   board.querySelectorAll('.merge-flag').forEach(image => image.remove());
   status.textContent = 'Workbench cleared.';
   syncBoard();
-  search.focus();
+  (searchPanel.inert ? searchToggle : search).focus();
+});
+function toggleSearch(open) {
+  searchToggle.setAttribute('aria-expanded', String(open));
+  searchPanel.inert = !open;
+  if (open) {
+    search.focus();
+  } else {
+    search.value = '';
+    renderCatalog();
+    list.scrollTop = 0;
+    searchToggle.focus();
+  }
+}
+
+searchToggle.addEventListener('click', () => toggleSearch(searchPanel.inert));
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    toggleSearch(false);
+  }
 });
 search.addEventListener('input', () => {
   renderCatalog();
@@ -417,6 +440,7 @@ async function initialize() {
   }
   list.append(fragment);
   search.disabled = false;
+  searchToggle.disabled = false;
   renderCatalog();
   try {
     parseRecipes(await (await load('recipes.txt')).text());
@@ -427,6 +451,7 @@ async function initialize() {
 }
 
 initialize().catch(error => {
+  results.hidden = false;
   results.textContent = 'Could not load flags. Open the game through a local web server.';
   console.error(error);
 });

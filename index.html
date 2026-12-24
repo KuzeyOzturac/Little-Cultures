@@ -9,26 +9,30 @@
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="brand-mark" aria-hidden="true">◎</div>
-    <h1>Little Cultures</h1>
-  </header>
+  <h1 class="visually-hidden">Little Cultures</h1>
   <main>
-    <section class="workbench" aria-labelledby="board-title">
-      <header class="panel-head">
-        <h2 id="board-title">Workbench</h2>
-        <button id="cleanup" class="secondary" type="button" disabled>Clean up</button>
-      </header>
-      <div id="board" aria-label="Flag workbench"></div>
+    <section class="workbench" aria-label="Workbench">
+      <div id="board"></div>
+      <button id="cleanup" class="icon-button" type="button" aria-label="Clean up" title="Clean up" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m13 11 7-8a1.4 1.4 0 0 1 2 2l-7 8M9 9l7 6-5 7-8-7 6-6ZM5.5 17.2l3-3.7m-.4 6 3-3.7"/>
+        </svg>
+      </button>
       <span id="status" class="visually-hidden" role="status"></span>
     </section>
-    <aside class="catalog" aria-labelledby="catalog-title">
-      <div class="catalog-head">
-        <h2 id="catalog-title">Flag library</h2>
-        <label for="search">Search flags</label>
-        <input id="search" type="search" placeholder="Search by country…" autocomplete="off" disabled>
-        <p id="results" role="status">Loading flags…</p>
+    <aside class="catalog" aria-label="Flag library">
+      <div class="catalog-tools">
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search flags" aria-expanded="false" aria-controls="search-panel" title="Search flags" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m15.2 15.2 5 5"/>
+          </svg>
+        </button>
+        <div id="search-panel" inert>
+          <input id="search" type="search" aria-label="Search flags" placeholder="Search countries…" autocomplete="off" disabled>
+        </div>
       </div>
+      <p id="results" role="status" hidden></p>
       <ul id="flags"></ul>
     </aside>
   </main>
