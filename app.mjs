@@ -107,9 +107,31 @@ function removeTile(tile) {
   tiles.delete(tile.id);
 }
 
+function landingNear(target) {
+  const width = target.button.offsetWidth / board.clientWidth;
+  const height = target.button.offsetHeight / board.clientHeight;
+  const columns = Math.max(1, Math.floor(1 / width));
+  const rows = Math.max(1, Math.floor(1 / height));
+  const candidates = [];
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const x = (column + .5) / columns;
+      const y = (row + .5) / rows;
+      candidates.push({x, y, distance: Math.hypot((x - target.x) / width, (y - target.y) / height)});
+    }
+  }
+  candidates.sort((a, b) => a.distance - b.distance);
+  const overlaps = (position, tile) =>
+    Math.abs(position.x - tile.x) < width && Math.abs(position.y - tile.y) < height;
+  return candidates.find(position => [...tiles.values()].every(tile => !overlaps(position, tile)))
+    ?? candidates.find(position => !overlaps(position, target))
+    ?? candidates.at(-1);
+}
+
 function combine(source, target, sourceCode) {
   const result = recipes.get(recipeKey(sourceCode, target.code));
   if (!result) {
+    if (!source) addTile(sourceCode, landingNear(target));
     status.textContent = `No recipe for ${countries.get(sourceCode).name} + ${countries.get(target.code).name}.`;
     return;
   }
