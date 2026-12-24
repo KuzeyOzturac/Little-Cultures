@@ -20,18 +20,17 @@ h1, h2, h3 { margin: 0; font-family: Georgia, serif; font-weight: 500; }
 h1 { font-size: 29px; }
 h2 { font-size: 25px; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 350px); gap: 18px; padding: 24px clamp(16px, 4vw, 56px); max-width: 1680px; margin: auto; }
-.workbench, .catalog { height: max(490px, calc(100dvh - 126px)); min-width: 0; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; }
+.workbench, .catalog { min-width: 0; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.catalog { contain: size; }
+.panel-head { border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .secondary { border-radius: 7px; padding: 8px 12px; font-size: 14px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); }
 .secondary:not(:disabled):hover { background: #efe9d9; }
 #board {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
-  border-top: 1px solid var(--line);
-  background: #789fbb url("world-map.jpg") center / cover no-repeat;
+  background: #789fbb url("world-map.jpg") center / contain no-repeat;
 }
 .catalog-head { padding: 16px 18px 0; }
 .catalog label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
@@ -52,7 +51,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 3
 @media (max-width: 660px) {
   main { grid-template-columns: 1fr; padding-block: 12px; gap: 12px; }
   .masthead { padding-block: 12px; }
-  .workbench { height: max(340px, 52dvh); }
   .catalog { height: 360px; }
   .panel-head { padding-inline: 12px; }
 }
