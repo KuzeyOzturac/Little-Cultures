@@ -111,3 +111,4 @@ Kazakhstan + Uzbekistan = Karakalpakstan
 Tanzania + Oman = Zanzibar
 New Zealand + Samoa = Tokelau
 New Zealand + American Samoa = Tokelau
+Ghana + France = Togo
