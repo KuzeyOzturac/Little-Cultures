@@ -78,15 +78,15 @@ Micronesia | flags/fm.svg | start, alias:Federated States of Micronesia
 Fiji | flags/fj.svg | start
 Finland | flags/fi.svg | start
 France | flags/fr.svg | start
-French Guiana | flags/gf.svg | start
-French Polynesia | flags/pf.svg | start
-French Southern Territories | flags/tf.svg | start
+French Guiana | flags/gf.svg |
+French Polynesia | flags/pf.svg |
+French Southern Territories | flags/tf.svg | alias:French Southern and Antarctic Lands, alias:TAAF
 Gabon | flags/ga.svg | start
-Gambia | flags/gm.svg | start
+Gambia | flags/gm.svg | start, alias:The Gambia
 Georgia | flags/ge.svg | start
 Germany | flags/de.svg | start
 Ghana | flags/gh.svg | start
-Gibraltar | flags/gi.svg | start
+Gibraltar | flags/gi.svg |
 Greece | flags/gr.svg | start
 Greenland | flags/gl.svg | start
 Grenada | flags/gd.svg | start
@@ -99,7 +99,7 @@ Guinea-Bissau | flags/gw.svg | start
 Guyana | flags/gy.svg | start
 Haiti | flags/ht.svg | start
 Heard & McDonald Islands | flags/hm.svg | start, alias:Heard Island and McDonald Islands
-Vatican City | flags/va.svg | start, alias:Holy See
+Vatican City | flags/va.svg | start, alias:Holy See, alias:Vatican, alias:Papacy
 Honduras | flags/hn.svg | start
 Hong Kong | flags/hk.svg | alias:Hong Kong SAR China
 Hungary | flags/hu.svg | start
