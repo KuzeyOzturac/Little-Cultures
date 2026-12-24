@@ -16,3 +16,4 @@ Germany + France = Luxembourg + Switzerland
 Austria + France = Switzerland
 Germany + Belgium = Luxembourg
 Austria + Croatia = Slovenia
+Syria + France = Lebanon
