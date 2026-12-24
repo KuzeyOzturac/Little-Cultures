@@ -25,7 +25,7 @@ Belarus | flags/by.svg | start
 Belgium | flags/be.svg | start
 Belize | flags/bz.svg | start
 Benin | flags/bj.svg | start
-Bermuda | flags/bm.svg | start
+Bermuda | flags/bm.svg |
 Bhutan | flags/bt.svg | start
 Bolivia | flags/bo.svg | start
 Caribbean Netherlands | flags/bq.svg | alias:Bonaire, alias:Sint Eustatius, alias:Saba, alias:BES Islands, alias:BES
