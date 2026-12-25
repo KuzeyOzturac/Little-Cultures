@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10101c">
   <title>Little Cultures</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script type="module" src="app.mjs?v=7"></script>
 </head>
 <body>
@@ -16,6 +16,13 @@
       <button id="cleanup" class="icon-button" type="button" aria-label="Clean up" title="Clean up" disabled>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <path d="m13 11 7-8a1.4 1.4 0 0 1 2 2l-7 8M9 9l7 6-5 7-8-7 6-6ZM5.5 17.2l3-3.7m-.4 6 3-3.7"/>
+        </svg>
+      </button>
+      <button id="audio-toggle" class="icon-button" type="button" aria-label="Mute game audio" aria-pressed="false" title="Mute game audio">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="audio-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/>
+          <path class="audio-cross" d="m16 10 4 4m0-4-4 4"/>
         </svg>
       </button>
       <div id="flag-name" aria-hidden="true"></div>
@@ -37,13 +44,6 @@
             <input id="search" type="text" inputmode="search" role="searchbox" aria-label="Search flags" placeholder="Search countries…" autocomplete="off" disabled>
           </div>
         </div>
-        <button id="audio-toggle" class="icon-button" type="button" aria-label="Mute game audio" aria-pressed="false" title="Mute game audio">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9h4l5-4v14l-5-4H3z"/>
-            <path class="audio-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/>
-            <path class="audio-cross" d="m16 10 4 4m0-4-4 4"/>
-          </svg>
-        </button>
       </div>
       <p id="results" role="status" hidden></p>
       <ul id="flags"></ul>
