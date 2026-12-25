@@ -1,4 +1,4 @@
-import {playEffect} from './audio.mjs?v=2';
+import {playEffect} from './audio.mjs?v=3';
 
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
@@ -167,7 +167,7 @@ function addTile(key, position) {
   button.addEventListener('dblclick', () => {
     const copy = addTile(key, landingNear(tile));
     settle(copy, {x: tile.x, y: tile.y, scale: 1}, true);
-    playEffect('copy');
+    playEffect('duplicate');
     status.textContent = `Duplicated ${countries.get(key).name}.`;
   });
   tiles.set(id, tile);
