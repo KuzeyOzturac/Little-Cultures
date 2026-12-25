@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10101c">
   <title>Little Cultures</title>
-  <link rel="stylesheet" href="style.css?v=9">
-  <script type="module" src="app.mjs?v=9"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script type="module" src="app.mjs?v=10"></script>
 </head>
 <body>
   <h1 class="visually-hidden">Little Cultures</h1>
@@ -23,11 +23,6 @@
           <path d="M3 9h4l5-4v14l-5-4H3z"/>
           <path class="audio-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/>
           <path class="audio-cross" d="m16 10 4 4m0-4-4 4"/>
-        </svg>
-      </button>
-      <button id="encyclopedia-toggle" class="icon-button" type="button" aria-label="Encyclopedia" title="Encyclopedia" aria-haspopup="dialog" aria-controls="encyclopedia" disabled>
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v15"/>
         </svg>
       </button>
       <div id="flag-name" aria-hidden="true"></div>
@@ -54,38 +49,25 @@
       <ul id="flags"></ul>
     </aside>
   </main>
-  <dialog id="encyclopedia" aria-labelledby="encyclopedia-title">
-    <header class="encyclopedia-header">
-      <div>
-        <h2 id="encyclopedia-title">Encyclopedia</h2>
-        <p id="encyclopedia-progress"></p>
-      </div>
+  <dialog id="flag-recipes" aria-labelledby="recipe-country">
+    <header class="recipe-header">
+      <img id="recipe-flag" alt="">
+      <h2 id="recipe-country" tabindex="-1"></h2>
       <form method="dialog">
-        <button class="icon-button" aria-label="Close encyclopedia" title="Close encyclopedia">
+        <button class="icon-button" aria-label="Close recipes" title="Close recipes" autofocus>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
         </button>
       </form>
     </header>
-    <div class="encyclopedia-body">
-      <div class="encyclopedia-catalog">
-        <input id="encyclopedia-search" type="text" inputmode="search" role="searchbox" aria-label="Search all flags" placeholder="Search all flags…" autocomplete="off" autofocus>
-        <ul id="encyclopedia-flags"></ul>
-        <p id="encyclopedia-empty" hidden>No matching flags</p>
-      </div>
-      <div class="encyclopedia-detail" aria-live="polite">
-        <p id="encyclopedia-prompt">Select a flag to view its recipes.</p>
-        <div id="encyclopedia-recipes" hidden>
-          <h3 id="encyclopedia-country"></h3>
-          <section aria-labelledby="ingredient-heading">
-            <h4 id="ingredient-heading">As an ingredient</h4>
-            <ul id="ingredient-recipes" class="recipe-list"></ul>
-          </section>
-          <section aria-labelledby="result-heading">
-            <h4 id="result-heading">As a result</h4>
-            <ul id="result-recipes" class="recipe-list"></ul>
-          </section>
-        </div>
-      </div>
+    <div class="recipe-body">
+      <section aria-labelledby="ingredient-heading">
+        <h3 id="ingredient-heading">As an ingredient</h3>
+        <ul id="ingredient-recipes" class="recipe-list"></ul>
+      </section>
+      <section aria-labelledby="result-heading">
+        <h3 id="result-heading">As a result</h3>
+        <ul id="result-recipes" class="recipe-list"></ul>
+      </section>
     </div>
   </dialog>
 </body>

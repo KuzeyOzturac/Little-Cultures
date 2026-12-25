@@ -9,11 +9,9 @@ const cleanup = document.querySelector('#cleanup');
 const results = document.querySelector('#results');
 const status = document.querySelector('#status');
 const flagName = document.querySelector('#flag-name');
-
-const encyclopedia = document.querySelector('#encyclopedia');
-const encyclopediaToggle = document.querySelector('#encyclopedia-toggle');
-const encyclopediaSearch = document.querySelector('#encyclopedia-search');
-const encyclopediaFlags = document.querySelector('#encyclopedia-flags');
+const recipeDialog = document.querySelector('#flag-recipes');
+const recipeTitle = document.querySelector('#recipe-country');
+const draggedButtons = new WeakSet();
 
 const countries = new Map();
 const tiles = new Map();
@@ -103,6 +101,7 @@ function showFlagName(button) {
 
 function dragHandle(button, key, source) {
   button.addEventListener('pointerdown', event => {
+    draggedButtons.delete(button);
     if (dragging || !event.isPrimary || event.button !== 0) return;
     // Leave the rest of the catalog row available for touch scrolling.
     if (!source && event.pointerType !== 'mouse' && event.target.tagName !== 'IMG') return;
@@ -370,6 +369,7 @@ document.addEventListener('pointermove', event => {
       flag.style.setProperty('--pickup-scale', dragging.image.offsetWidth / flag.offsetWidth);
     }
     dragging.button.classList.add('in-transit');
+    draggedButtons.add(dragging.button);
     playEffect('grab');
   }
   updateDrag(event);
@@ -481,59 +481,64 @@ search.addEventListener('input', () => {
   list.scrollTop = 0;
 });
 
-function countrySearchText(country) {
-  const tags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
-  return [country.name, ...country.names, ...tags].map(normalize).join(' ');
+function recipeFlags(keys, selectedKey) {
+  const group = document.createElement('div');
+  group.className = 'recipe-flags';
+  keys.forEach((key, index) => {
+    if (index > 0) {
+      const plus = document.createElement('span');
+      plus.className = 'recipe-operator';
+      plus.textContent = '+';
+      group.append(plus);
+    }
+    const button = flagButton(countries.get(key), 'recipe-chip');
+    button.dataset.recipeFlag = key;
+    if (key === selectedKey) button.setAttribute('aria-current', 'true');
+    group.append(button);
+  });
+  return group;
 }
 
-function renderRecipeList(list, entries, emptyMessage) {
-  list.replaceChildren(...(entries.length ? entries : [emptyMessage]).map(text => {
-    const row = document.createElement('li');
-    row.textContent = text;
-    return row;
-  }));
+function recipeRow(inputs, outputs, selectedKey) {
+  const row = document.createElement('li');
+  row.className = 'recipe-row';
+  const arrow = document.createElement('span');
+  arrow.className = 'recipe-operator recipe-arrow';
+  arrow.textContent = '→';
+  const resultGroup = recipeFlags(outputs, selectedKey);
+  resultGroup.classList.add('recipe-outcomes');
+  row.append(recipeFlags(inputs, selectedKey), arrow, resultGroup);
+  return row;
 }
 
-function showRecipes(key) {
+function showFlagRecipes(key) {
   const country = countries.get(key);
-  document.querySelector('#encyclopedia-country').textContent = country.name;
-  document.querySelector('#encyclopedia-prompt').hidden = true;
-  document.querySelector('#encyclopedia-recipes').hidden = false;
-  const ingredients = [];
-  const outcomes = [];
-  const names = keys => keys.map(item => countries.get(item).name).join(' + ');
+  recipeTitle.textContent = country.name;
+  document.querySelector('#recipe-flag').src = country.image;
+  const ingredientList = document.querySelector('#ingredient-recipes');
+  const resultList = document.querySelector('#result-recipes');
+  ingredientList.replaceChildren();
+  resultList.replaceChildren();
   for (const [pair, outputs] of recipes) {
     const inputs = JSON.parse(pair);
-    const line = `${names(inputs)} → ${names(outputs)}`;
-    if (inputs.includes(key)) ingredients.push(line);
-    if (outputs.includes(key)) outcomes.push(line);
+    if (inputs.includes(key)) ingredientList.append(recipeRow(inputs, outputs, key));
+    if (outputs.includes(key)) resultList.append(recipeRow(inputs, outputs, key));
   }
-  renderRecipeList(document.querySelector('#ingredient-recipes'), ingredients, 'No recipes use this flag.');
-  renderRecipeList(document.querySelector('#result-recipes'), outcomes, 'No recipes produce this flag.');
+  for (const [list, message] of [[ingredientList, 'No recipes use this flag.'], [resultList, 'No recipes produce this flag.']]) {
+    if (list.children.length) continue;
+    const row = document.createElement('li');
+    row.className = 'recipe-empty';
+    row.textContent = message;
+    list.append(row);
+  }
+  recipeDialog.querySelector('.recipe-body').scrollTop = 0;
+  if (recipeDialog.open) recipeTitle.focus();
+  else recipeDialog.showModal();
 }
 
-encyclopediaToggle.addEventListener('click', () => {
-  document.querySelector('#encyclopedia-progress').textContent = `${available.size}/${countries.size} flags unlocked`;
-  encyclopedia.showModal();
-});
-
-encyclopediaSearch.addEventListener('input', () => {
-  const query = normalize(encyclopediaSearch.value);
-  let matches = 0;
-  for (const row of encyclopediaFlags.children) {
-    row.hidden = !row.dataset.search.includes(query);
-    if (!row.hidden) matches++;
-  }
-  encyclopediaFlags.scrollTop = 0;
-  document.querySelector('#encyclopedia-empty').hidden = matches !== 0;
-});
-
-encyclopediaFlags.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  encyclopediaFlags.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
-  button.setAttribute('aria-pressed', 'true');
-  showRecipes(button.dataset.key);
+recipeDialog.addEventListener('click', event => {
+  const flag = event.target.closest('[data-recipe-flag]');
+  if (flag) showFlagRecipes(flag.dataset.recipeFlag);
 });
 
 async function load(path) {
@@ -557,20 +562,17 @@ async function initialize() {
   for (const country of entries) {
     const row = document.createElement('li');
     row.dataset.key = country.key;
-    row.dataset.search = countrySearchText(country);
+    const searchableTags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
+    row.dataset.search = [country.name, ...country.names, ...searchableTags].map(normalize).join(' ');
     const button = flagButton(country, 'flag-row');
     dragHandle(button, country.key);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', event => {
+      if (event.detail && draggedButtons.has(button)) return;
+      showFlagRecipes(country.key);
+    });
     row.append(button);
     fragment.append(row);
-
-    const entry = document.createElement('li');
-    entry.dataset.search = row.dataset.search;
-    const select = flagButton(country, 'flag-row');
-    select.classList.add('encyclopedia-entry');
-    select.dataset.key = country.key;
-    select.setAttribute('aria-pressed', 'false');
-    entry.append(select);
-    encyclopediaFlags.append(entry);
   }
   list.append(fragment);
   search.disabled = false;
@@ -582,7 +584,6 @@ async function initialize() {
     status.textContent = 'Could not load recipes.';
     console.error(error);
   }
-  encyclopediaToggle.disabled = false;
 }
 
 initialize().catch(error => {
