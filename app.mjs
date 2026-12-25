@@ -10,6 +10,11 @@ const results = document.querySelector('#results');
 const status = document.querySelector('#status');
 const flagName = document.querySelector('#flag-name');
 
+const encyclopedia = document.querySelector('#encyclopedia');
+const encyclopediaToggle = document.querySelector('#encyclopedia-toggle');
+const encyclopediaSearch = document.querySelector('#encyclopedia-search');
+const encyclopediaFlags = document.querySelector('#encyclopedia-flags');
+
 const countries = new Map();
 const tiles = new Map();
 const recipes = new Map();
@@ -476,6 +481,61 @@ search.addEventListener('input', () => {
   list.scrollTop = 0;
 });
 
+function countrySearchText(country) {
+  const tags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
+  return [country.name, ...country.names, ...tags].map(normalize).join(' ');
+}
+
+function renderRecipeList(list, entries, emptyMessage) {
+  list.replaceChildren(...(entries.length ? entries : [emptyMessage]).map(text => {
+    const row = document.createElement('li');
+    row.textContent = text;
+    return row;
+  }));
+}
+
+function showRecipes(key) {
+  const country = countries.get(key);
+  document.querySelector('#encyclopedia-country').textContent = country.name;
+  document.querySelector('#encyclopedia-prompt').hidden = true;
+  document.querySelector('#encyclopedia-recipes').hidden = false;
+  const ingredients = [];
+  const outcomes = [];
+  const names = keys => keys.map(item => countries.get(item).name).join(' + ');
+  for (const [pair, outputs] of recipes) {
+    const inputs = JSON.parse(pair);
+    const line = `${names(inputs)} → ${names(outputs)}`;
+    if (inputs.includes(key)) ingredients.push(line);
+    if (outputs.includes(key)) outcomes.push(line);
+  }
+  renderRecipeList(document.querySelector('#ingredient-recipes'), ingredients, 'No recipes use this flag.');
+  renderRecipeList(document.querySelector('#result-recipes'), outcomes, 'No recipes produce this flag.');
+}
+
+encyclopediaToggle.addEventListener('click', () => {
+  document.querySelector('#encyclopedia-progress').textContent = `${available.size}/${countries.size} flags unlocked`;
+  encyclopedia.showModal();
+});
+
+encyclopediaSearch.addEventListener('input', () => {
+  const query = normalize(encyclopediaSearch.value);
+  let matches = 0;
+  for (const row of encyclopediaFlags.children) {
+    row.hidden = !row.dataset.search.includes(query);
+    if (!row.hidden) matches++;
+  }
+  encyclopediaFlags.scrollTop = 0;
+  document.querySelector('#encyclopedia-empty').hidden = matches !== 0;
+});
+
+encyclopediaFlags.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  encyclopediaFlags.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  showRecipes(button.dataset.key);
+});
+
 async function load(path) {
   const response = await fetch(path, {cache: 'no-cache'});
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
@@ -497,12 +557,20 @@ async function initialize() {
   for (const country of entries) {
     const row = document.createElement('li');
     row.dataset.key = country.key;
-    const searchableTags = country.tags.filter(tag => normalize(tag) !== 'start' && !/^alias:/i.test(tag));
-    row.dataset.search = [country.name, ...country.names, ...searchableTags].map(normalize).join(' ');
+    row.dataset.search = countrySearchText(country);
     const button = flagButton(country, 'flag-row');
     dragHandle(button, country.key);
     row.append(button);
     fragment.append(row);
+
+    const entry = document.createElement('li');
+    entry.dataset.search = row.dataset.search;
+    const select = flagButton(country, 'flag-row');
+    select.classList.add('encyclopedia-entry');
+    select.dataset.key = country.key;
+    select.setAttribute('aria-pressed', 'false');
+    entry.append(select);
+    encyclopediaFlags.append(entry);
   }
   list.append(fragment);
   search.disabled = false;
@@ -514,6 +582,7 @@ async function initialize() {
     status.textContent = 'Could not load recipes.';
     console.error(error);
   }
+  encyclopediaToggle.disabled = false;
 }
 
 initialize().catch(error => {

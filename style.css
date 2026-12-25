@@ -56,9 +56,10 @@ main {
 .icon-button:not(:disabled):hover { background: var(--hover); }
 .icon-button:not(:disabled):active { scale: .93; }
 .workbench { --tool-inset: 18px; }
-#cleanup, #audio-toggle { position: absolute; left: var(--tool-inset); }
+#cleanup, #audio-toggle, #encyclopedia-toggle { position: absolute; left: var(--tool-inset); }
 #cleanup { top: var(--tool-inset); }
 #audio-toggle { top: calc(var(--tool-inset) + 52px); }
+#encyclopedia-toggle { top: calc(var(--tool-inset) + 104px); }
 #cleanup:disabled { opacity: .65; }
 #board {
   position: relative;
@@ -145,4 +146,50 @@ main {
 }
 @media (prefers-reduced-motion: reduce) {
   .icon-button, .search-control, .search-glyph, .close-glyph, #search-panel, #flag-name { transition: none; }
+}
+
+
+#encyclopedia {
+  width: min(740px, calc(100% - 24px));
+  height: min(590px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 48px #0008;
+}
+#encyclopedia[open] { display: flex; flex-direction: column; }
+#encyclopedia::backdrop { background: #10101cbd; }
+.encyclopedia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.encyclopedia-header h2, .encyclopedia-detail h3, .encyclopedia-detail h4 { margin: 0; }
+.encyclopedia-header h2 { font-size: 20px; }
+#encyclopedia-progress { margin: 2px 0 0; color: var(--accent); font-size: 13px; }
+.encyclopedia-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.encyclopedia-catalog { min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-inline-end: 1px solid var(--line); }
+#encyclopedia-search { width: 100%; padding: 9px 10px; background: var(--control); color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+#encyclopedia-search::placeholder { color: var(--muted); }
+#encyclopedia-flags { list-style: none; margin: 0; padding: 3px; overflow: auto; }
+.encyclopedia-entry { cursor: pointer; min-height: 44px; }
+.encyclopedia-entry[aria-pressed="true"] { color: var(--accent); background: var(--hover); }
+.encyclopedia-detail { overflow: auto; padding: 16px; }
+.encyclopedia-detail h3 { font-size: 22px; }
+.encyclopedia-detail section { margin-top: 16px; }
+.encyclopedia-detail h4 { font-size: 14px; color: var(--muted); }
+.recipe-list { list-style: none; padding: 0; margin: 6px 0 0; overflow-wrap: anywhere; }
+.recipe-list li { margin-bottom: 6px; padding: 8px 10px; border-radius: 8px; background: var(--control); font-size: 14px; }
+#encyclopedia-prompt, #encyclopedia-empty { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) {
+  .encyclopedia-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); }
+  .encyclopedia-catalog { border-inline-end: 0; border-bottom: 1px solid var(--line); }
 }
