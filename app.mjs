@@ -11,6 +11,8 @@ const status = document.querySelector('#status');
 const flagName = document.querySelector('#flag-name');
 const recipeDialog = document.querySelector('#flag-recipes');
 const recipeTitle = document.querySelector('#recipe-country');
+const recipeBody = recipeDialog.querySelector('.recipe-body');
+const recipeTabs = [...recipeDialog.querySelectorAll('[role="tab"]')];
 const draggedButtons = new WeakSet();
 
 const countries = new Map();
@@ -485,16 +487,19 @@ function recipeFlags(keys, selectedKey) {
   const group = document.createElement('div');
   group.className = 'recipe-flags';
   keys.forEach((key, index) => {
+    const term = document.createElement('div');
+    term.className = 'recipe-term';
     if (index > 0) {
       const plus = document.createElement('span');
       plus.className = 'recipe-operator';
       plus.textContent = '+';
-      group.append(plus);
+      term.append(plus);
     }
     const button = flagButton(countries.get(key), 'recipe-chip');
     button.dataset.recipeFlag = key;
     if (key === selectedKey) button.setAttribute('aria-current', 'true');
-    group.append(button);
+    term.append(button);
+    group.append(term);
   });
   return group;
 }
@@ -511,6 +516,27 @@ function recipeRow(inputs, outputs, selectedKey) {
   return row;
 }
 
+function selectRecipeTab(selected) {
+  for (const tab of recipeTabs) {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  recipeBody.scrollTop = 0;
+}
+
+for (const [index, tab] of recipeTabs.entries()) {
+  tab.addEventListener('click', () => selectRecipeTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = {ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectRecipeTab(recipeTabs[next]);
+    recipeTabs[next].focus();
+  });
+}
+
 function showFlagRecipes(key) {
   const country = countries.get(key);
   recipeTitle.textContent = country.name;
@@ -524,6 +550,7 @@ function showFlagRecipes(key) {
     if (inputs.includes(key)) ingredientList.append(recipeRow(inputs, outputs, key));
     if (outputs.includes(key)) resultList.append(recipeRow(inputs, outputs, key));
   }
+  selectRecipeTab(recipeTabs[!ingredientList.children.length && resultList.children.length ? 1 : 0]);
   for (const [list, message] of [[ingredientList, 'No recipes use this flag.'], [resultList, 'No recipes produce this flag.']]) {
     if (list.children.length) continue;
     const row = document.createElement('li');
@@ -531,7 +558,6 @@ function showFlagRecipes(key) {
     row.textContent = message;
     list.append(row);
   }
-  recipeDialog.querySelector('.recipe-body').scrollTop = 0;
   if (recipeDialog.open) recipeTitle.focus();
   else recipeDialog.showModal();
 }

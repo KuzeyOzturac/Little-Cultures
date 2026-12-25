@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10101c">
   <title>Little Cultures</title>
-  <link rel="stylesheet" href="style.css?v=10">
-  <script type="module" src="app.mjs?v=10"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script type="module" src="app.mjs?v=11"></script>
 </head>
 <body>
   <h1 class="visually-hidden">Little Cultures</h1>
@@ -59,13 +59,15 @@
         </button>
       </form>
     </header>
+    <div class="recipe-tabs" role="tablist" aria-label="Recipe roles">
+      <button id="ingredient-tab" type="button" role="tab" aria-selected="true" aria-controls="ingredient-panel">As an ingredient</button>
+      <button id="result-tab" type="button" role="tab" aria-selected="false" aria-controls="result-panel" tabindex="-1">As a result</button>
+    </div>
     <div class="recipe-body">
-      <section aria-labelledby="ingredient-heading">
-        <h3 id="ingredient-heading">As an ingredient</h3>
+      <section id="ingredient-panel" role="tabpanel" aria-labelledby="ingredient-tab">
         <ul id="ingredient-recipes" class="recipe-list"></ul>
       </section>
-      <section aria-labelledby="result-heading">
-        <h3 id="result-heading">As a result</h3>
+      <section id="result-panel" role="tabpanel" aria-labelledby="result-tab" hidden>
         <ul id="result-recipes" class="recipe-list"></ul>
       </section>
     </div>
