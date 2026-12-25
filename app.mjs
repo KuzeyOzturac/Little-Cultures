@@ -1,3 +1,5 @@
+import {playEffect} from './audio.mjs';
+
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
 const searchToggle = document.querySelector('#search-toggle');
@@ -246,6 +248,7 @@ function combine(source, target, sourceKey, drop) {
     const tile = source ?? addTile(sourceKey, landing);
     if (source) place(tile, landing.x, landing.y);
     settle(tile, drop, true);
+    playEffect('drop');
     status.textContent = `No recipe for ${countries.get(sourceKey).name} + ${countries.get(target.key).name}.`;
     return;
   }
@@ -254,6 +257,7 @@ function combine(source, target, sourceKey, drop) {
   const [first, ...extras] = results;
   const origin = addTile(first, target);
   revealCombination(origin, sourceKey, target.key, drop);
+  playEffect('combine');
   for (const key of extras) {
     const tile = addTile(key, landingNear(origin));
     settle(tile, {x: origin.x, y: origin.y, scale: 1}, true);
@@ -339,7 +343,10 @@ function endDrag() {
 }
 
 function cancelDrag() {
-  if (dragging && !dragging.source) flickAway(dragging);
+  if (dragging?.preview && !dragging.source) {
+    flickAway(dragging);
+    playEffect('remove');
+  }
   endDrag();
 }
 
@@ -358,6 +365,7 @@ document.addEventListener('pointermove', event => {
       flag.style.setProperty('--pickup-scale', dragging.image.offsetWidth / flag.offsetWidth);
     }
     dragging.button.classList.add('in-transit');
+    playEffect('grab');
   }
   updateDrag(event);
 });
@@ -376,7 +384,10 @@ document.addEventListener('pointerup', event => {
     y: y + (.5 - anchorY) * preview.offsetHeight * (scale - 1) / board.clientHeight,
     scale
   };
-  if (!inside) flickAway(dragging);
+  if (!inside) {
+    flickAway(dragging);
+    playEffect('remove');
+  }
   endDrag();
   if (!inside) {
     removeTile(source);
@@ -388,6 +399,7 @@ document.addEventListener('pointerup', event => {
     const tile = source ?? addTile(key, {x, y});
     if (source) place(tile, x, y);
     settle(tile, drop);
+    playEffect('drop');
     status.textContent = '';
   }
 });
@@ -406,6 +418,7 @@ new ResizeObserver(() => {
 }).observe(board);
 
 cleanup.addEventListener('click', () => {
+  playEffect('sweep');
   endDrag();
   hideFlagName();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
