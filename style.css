@@ -133,6 +133,16 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .drag-preview img { animation: flag-lift 150ms cubic-bezier(.2, .8, .3, 1) both; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  #cleanup, #audio-toggle, .catalog-tools, #flags.catalog-enter {
+    animation: game-enter 360ms cubic-bezier(.2, .75, .3, 1) both;
+  }
+  #audio-toggle, #flags.catalog-enter { animation-delay: 55ms; }
+}
+@keyframes game-enter {
+  from { opacity: 0; translate: 0 8px; }
+  to { translate: 0 0; }
+}
 @keyframes flag-lift {
   from { scale: var(--pickup-scale, 1); }
   to { scale: 1.12; }

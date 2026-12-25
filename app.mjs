@@ -1,4 +1,4 @@
-import {playEffect} from './audio.mjs';
+import {playEffect} from './audio.mjs?v=2';
 
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
@@ -167,6 +167,7 @@ function addTile(key, position) {
   button.addEventListener('dblclick', () => {
     const copy = addTile(key, landingNear(tile));
     settle(copy, {x: tile.x, y: tile.y, scale: 1}, true);
+    playEffect('copy');
     status.textContent = `Duplicated ${countries.get(key).name}.`;
   });
   tiles.set(id, tile);
@@ -601,6 +602,7 @@ async function initialize() {
     fragment.append(row);
   }
   list.append(fragment);
+  list.classList.add('catalog-enter');
   search.disabled = false;
   searchToggle.disabled = false;
   renderCatalog();

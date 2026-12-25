@@ -4,7 +4,7 @@ music.loop = true;
 music.volume = .2;
 
 const effects = new Map(
-  ['grab', 'drop', 'remove', 'sweep', 'combine'].map(name => {
+  ['grab', 'drop', 'remove', 'sweep', 'combine', 'copy'].map(name => {
     const sound = new Audio(`audio/${name}.mp3`);
     sound.preload = 'auto';
     sound.volume = .55;
