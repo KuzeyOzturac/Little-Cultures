@@ -35,4 +35,6 @@ The root [MIT license](LICENSE) covers the game code in `index.html`, `style.css
 
 Bundled flag artwork and catalog seed data come from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0). See the [upstream MIT notice](flags/LICENSE).
 
-The root license excludes externally hosted flag images, generated audio assets in `audio/`, and the `flags.txt` and `recipes.txt` catalogs. Existing third-party licenses still apply to the material they cover.
+KuzeyOzturac authored [the recipe catalog](recipes.txt). The catalog falls outside the game-code license.
+
+The root license also excludes externally hosted flag images, generated audio assets in `audio/`, and `flags.txt`. Existing third-party licenses still apply to the material they cover.
