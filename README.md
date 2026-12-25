@@ -29,4 +29,10 @@ Turkey | flags/tr.svg | start, alias:Türkiye
 
 Image URLs can point to a file relative to the game or to an HTTP or HTTPS image. The `start` tag lists a flag at launch. Remove it to hide a flag until a recipe produces it. Discoveries last until the page is refreshed. Other tags are searchable. Use `alias:Name` to add an alternate recipe or search name and `&comma;` for a literal comma inside a tag.
 
-Flag artwork and catalog seed data are from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) under the [MIT license](flags/LICENSE).
+## Licensing
+
+The root [MIT license](LICENSE) covers the game code in `index.html`, `style.css`, `app.mjs`, and `audio.mjs`.
+
+Bundled flag artwork and catalog seed data come from [flag-icons 7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0). See the [upstream MIT notice](flags/LICENSE).
+
+The root license excludes externally hosted flag images, generated audio assets in `audio/`, and the `flags.txt` and `recipes.txt` catalogs. Existing third-party licenses still apply to the material they cover.
