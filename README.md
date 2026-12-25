@@ -13,7 +13,7 @@ Drag flags from the library to the workbench. Drop one flag onto another to try 
 Edit [recipes.txt](recipes.txt) and refresh the game.
 
 ```text
-Greece + Mongolia = Turkey
+Greece + Turkey = Cyprus
 ```
 
 Use the names in the flag library or an alias from the flag file. Names are case- and accent-insensitive. Ingredient order is interchangeable. Separate multiple results with `+` on the right side of `=`. The first result appears at the merge point, and extra results bounce into nearby open spots. Blank lines and lines beginning with `#` are ignored. The last valid entry for a pair takes precedence. Malformed lines and unknown flags are reported in the browser console.
