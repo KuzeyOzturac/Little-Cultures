@@ -290,3 +290,4 @@ Silesia | https://upload.wikimedia.org/wikipedia/commons/c/c5/Flag_of_Silesia.sv
 Transcarpathia | https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGvguDjaqY29HPYlpQo5WzWTNMer51CyCL4sIpBimh8Q&s=10 | alias:Rusyn, alias:West Ukraine, alias:Carpathian Ukraine, alias:Zakarpattia
 Vojvodina | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_Vojvodina.svg/1280px-Flag_of_Vojvodina.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
 Galicia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Flag_of_Galicia.svg/1280px-Flag_of_Galicia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | 
+Andalusia | https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_Andaluc%C3%ADa.svg/1280px-Flag_of_Andaluc%C3%ADa.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
