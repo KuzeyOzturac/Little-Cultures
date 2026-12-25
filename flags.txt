@@ -286,3 +286,7 @@ Gorno-Badakhshan | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Flag
 Karakalpakstan | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Karakalpakstan.svg/1280px-Flag_of_Karakalpakstan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
 Zanzibar | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Zanzibar_%28January-April_1964%29.svg/1280px-Flag_of_Zanzibar_%28January-April_1964%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
 Ambazonia | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_the_Federal_Republic_of_Southern_Cameroons.svg/1280px-Flag_of_the_Federal_Republic_of_Southern_Cameroons.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Silesia | https://upload.wikimedia.org/wikipedia/commons/c/c5/Flag_of_Silesia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original |
+Transcarpathia | https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGvguDjaqY29HPYlpQo5WzWTNMer51CyCL4sIpBimh8Q&s=10 | alias:Rusyn, alias:West Ukraine, alias:Carpathian Ukraine, alias:Zakarpattia
+Vojvodina | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_Vojvodina.svg/1280px-Flag_of_Vojvodina.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail |
+Galicia | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Flag_of_Galicia.svg/1280px-Flag_of_Galicia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | 
