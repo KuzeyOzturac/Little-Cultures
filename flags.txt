@@ -103,6 +103,7 @@ Vatican City | flags/va.svg | start, alias:Holy See, alias:Vatican, alias:Papacy
 Honduras | flags/hn.svg | start
 Hong Kong | flags/hk.svg | alias:Hong Kong SAR China
 Hungary | flags/hu.svg | start
+Iberian Union | flags/iu.svg |
 Iceland | flags/is.svg | start
 India | flags/in.svg | start
 Indonesia | flags/id.svg | start
