@@ -123,4 +123,4 @@ Germany + Slovenia = Austria
 Czechia + Poland = Silesia
 Ukraine + Slovakia = Transcarpathia
 Serbia + Hungary = Vojvodina
-Portugal + Spain = Galicia
+Portugal + Spain = Iberian Union
