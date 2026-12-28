@@ -136,3 +136,4 @@ Philippines + Saudi Arabia = Bangsamoro
 Indonesia + Saudi Arabia = Aceh
 Myanmar + China = Wa State
 Myanmar + Thailand = Shan State
+Myanmar + Tibet = Kachin State
