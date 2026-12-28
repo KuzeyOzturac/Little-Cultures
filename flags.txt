@@ -301,3 +301,5 @@ Aceh | https://upload.wikimedia.org/wikipedia/commons/d/d8/Flag_of_Aceh_Sultanat
 Wa | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Wa_State.svg/3840px-Flag_of_Wa_State.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Wa State
 Shan | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Shan_State.svg/3840px-Flag_of_Shan_State.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Shan State
 Kachin | https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kachin_People_Flag.svg/1280px-Kachin_People_Flag.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | alias:Kachin State
+Latakia | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Alawite_Flag.svg/3840px-Alawite_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail | alias:Alawite
+KRI | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kurdistan.svg/3840px-Flag_of_Kurdistan.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Kurdistan Region
