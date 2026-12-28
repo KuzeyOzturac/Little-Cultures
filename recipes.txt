@@ -124,3 +124,7 @@ Czechia + Poland = Silesia
 Ukraine + Slovakia = Transcarpathia
 Serbia + Hungary = Vojvodina
 Portugal + Spain = Galicia
+Japan + China = Taiwan
+China + Mongolia = Inner Mongolia
+China + Saudi Arabia = Ningxia
+Iraq + Vatican = Assyria
