@@ -128,3 +128,7 @@ Japan + China = Taiwan
 China + Mongolia = Inner Mongolia
 China + Saudi Arabia = Ningxia
 Iraq + Vatican = Assyria
+China + Hong Kong = Guangxi
+China + Macau = Guangxi
+Vietnam + France = South Vietnam
+Vietnam + USA = South Vietnam
