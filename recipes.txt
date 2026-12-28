@@ -132,3 +132,7 @@ China + Hong Kong = Guangxi
 China + Macau = Guangxi
 Vietnam + France = South Vietnam
 Vietnam + USA = South Vietnam
+Philippines + Saudi Arabia = Bangsamoro
+Indonesia + Saudi Arabia = Aceh
+Myanmar + China = Wa State
+Myanmar + Thailand = Shan State
