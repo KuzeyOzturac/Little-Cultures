@@ -33,12 +33,36 @@ main {
   min-height: 0;
 }
 .catalog {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   background: var(--panel);
   border-inline-start: 1px solid var(--line);
+}
+#discovery-notice {
+  position: absolute;
+  z-index: 2;
+  inset: auto 12px 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--control);
+  color: var(--accent);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.discovery-flight {
+  position: fixed;
+  z-index: 11;
+  translate: -50% -50%;
+  width: 80px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 3px;
+  pointer-events: none;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon-button {

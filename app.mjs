@@ -1,4 +1,4 @@
-import {playEffect} from './audio.mjs?v=3';
+import {playEffect} from './audio.mjs?v=4';
 
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
@@ -14,6 +14,9 @@ const recipeTitle = document.querySelector('#recipe-country');
 const recipeBody = recipeDialog.querySelector('.recipe-body');
 const recipeTabs = [...recipeDialog.querySelectorAll('[role="tab"]')];
 const draggedButtons = new WeakSet();
+
+const discoveryNotice = document.querySelector('#discovery-notice');
+let discoveryTimer;
 
 const countries = new Map();
 const tiles = new Map();
@@ -248,6 +251,35 @@ function revealCombination(result, sourceKey, targetKey, drop) {
   ], {delay: 105, duration: 270, easing: 'ease-out', fill: 'backwards'});
 }
 
+function showDiscoveries(discovered) {
+  const names = discovered.map(tile => countries.get(tile.key).name);
+  discoveryNotice.textContent = `Discovered ${names.join(' · ')}`;
+  discoveryNotice.hidden = false;
+  clearTimeout(discoveryTimer);
+  discoveryTimer = setTimeout(() => { discoveryNotice.hidden = true; }, 2800);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const destination = discoveryNotice.getBoundingClientRect();
+  const bounds = board.getBoundingClientRect();
+  for (const [index, tile] of discovered.entries()) {
+    const flag = tile.button.querySelector('img').cloneNode();
+    flag.className = 'discovery-flight';
+    flag.setAttribute('aria-hidden', 'true');
+    flag.style.left = `${bounds.left + tile.x * board.clientWidth}px`;
+    flag.style.top = `${bounds.top + tile.y * board.clientHeight}px`;
+    document.body.append(flag);
+    const dx = destination.left + destination.width / 2 - parseFloat(flag.style.left);
+    const dy = destination.top + destination.height / 2 - parseFloat(flag.style.top);
+    const flight = flag.animate([
+      {transform: 'translate(0, 0) scale(.9)', opacity: 0},
+      {transform: 'translate(0, -5px) scale(1)', opacity: 1, offset: .14},
+      {transform: `translate(${dx * .55}px, ${dy * .55 - 18}px) scale(.68)`, opacity: 1, offset: .58},
+      {transform: `translate(${dx}px, ${dy}px) scale(.3)`, opacity: 0}
+    ], {delay: 230 + Math.min(index, 4) * 60, duration: 540, easing: 'cubic-bezier(.3, 0, .3, 1)', fill: 'backwards'});
+    flight.finished.then(() => flag.remove(), () => flag.remove());
+  }
+}
+
 function combine(source, target, sourceKey, drop) {
   const results = recipes.get(recipeKey(sourceKey, target.key));
   if (!results) {
@@ -263,18 +295,28 @@ function combine(source, target, sourceKey, drop) {
   removeTile(target);
   const [first, ...extras] = results;
   const origin = addTile(first, target);
+  const produced = [origin];
   revealCombination(origin, sourceKey, target.key, drop);
-  playEffect('combine');
   for (const key of extras) {
     const tile = addTile(key, landingNear(origin));
     settle(tile, {x: origin.x, y: origin.y, scale: 1}, true);
+    produced.push(tile);
   }
-  if (results.some(key => !available.has(key))) {
-    for (const key of results) available.add(key);
+  const discovered = produced.filter(tile => {
+    if (available.has(tile.key)) return false;
+    available.add(tile.key);
+    return true;
+  });
+  if (discovered.length) {
     renderCatalog();
+    showDiscoveries(discovered);
   }
+  playEffect(discovered.length ? 'discover' : 'combine');
   const resultNames = results.map(key => countries.get(key).name).join(' + ');
-  status.textContent = `${countries.get(sourceKey).name} + ${countries.get(target.key).name} = ${resultNames}`;
+  const discoveryNames = discovered.map(tile => countries.get(tile.key).name).join(', ');
+  status.textContent = discoveryNames
+    ? `Discovered ${discoveryNames}.`
+    : `${countries.get(sourceKey).name} + ${countries.get(target.key).name} = ${resultNames}`;
 }
 
 function updateDrag(event) {
