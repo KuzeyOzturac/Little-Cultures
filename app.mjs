@@ -1,4 +1,4 @@
-import {playEffect} from './audio.mjs?v=5';
+import {playEffect} from './audio.mjs?v=6';
 
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
@@ -268,8 +268,8 @@ function showDiscoveries(discovered) {
   }
 
   const bounds = board.getBoundingClientRect();
-  const delay = 260;
-  const duration = 480;
+  const delay = 220;
+  const duration = 820;
   for (const [index, tile] of discovered.entries()) {
     const icon = icons.children[index];
     const destination = icon.getBoundingClientRect();
@@ -283,18 +283,24 @@ function showDiscoveries(discovered) {
     flag.style.left = `${x}px`;
     flag.style.top = `${y}px`;
     document.body.append(flag);
-    const flight = flag.animate([
-      {transform: 'translate(0, 0) scale(1)'},
-      {transform: `translate(${dx}px, ${dy}px) scale(.35)`}
-    ], {delay, duration, easing: 'cubic-bezier(.42, 0, .18, 1)', fill: 'backwards'});
-    const fade = flag.animate([
-      {opacity: 0},
-      {opacity: 1, offset: .16},
-      {opacity: 1, offset: .9},
-      {opacity: 0}
-    ], {delay, duration, fill: 'backwards'});
+    const distance = Math.hypot(dx, dy) || 1;
+    const bend = Math.min(112, distance * .38) * (dx < 0 ? -1 : 1);
+    const frames = Array.from({length: 17}, (_, index) => {
+      const progress = index / 16;
+      const arc = 4 * progress * (1 - progress) * bend / distance;
+      const left = dx * progress + dy * arc;
+      const top = dy * progress - dx * arc;
+      const scale = 1 - .65 * progress;
+      const opacity = Math.min(1, progress / .12, (1 - progress) / .1);
+      return {transform: `translate(${left}px, ${top}px) scale(${scale})`, opacity};
+    });
+    const flight = flag.animate(frames, {
+      delay,
+      duration,
+      easing: 'cubic-bezier(.42, 0, .32, 1)',
+      fill: 'backwards'
+    });
     flight.finished.then(() => flag.remove(), () => flag.remove());
-    fade.finished.catch(() => {});
   }
   const notice = discoveryNotice.animate([
     {opacity: 0},

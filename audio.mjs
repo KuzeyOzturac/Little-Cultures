@@ -5,7 +5,7 @@ music.volume = .2;
 
 const effects = new Map(
   ['grab', 'drop', 'remove', 'sweep', 'combine', 'duplicate', 'discover'].map(name => {
-    const sound = new Audio(`audio/${name === 'duplicate' ? 'duplicate-mellow' : name}.mp3`);
+    const sound = new Audio(`audio/${name === 'duplicate' ? 'duplicate-pop' : name}.mp3`);
     sound.preload = 'auto';
     sound.volume = name === 'duplicate' ? .3 : name === 'discover' ? .45 : .55;
     return [name, sound];
