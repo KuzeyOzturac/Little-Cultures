@@ -45,6 +45,9 @@ main {
   position: absolute;
   z-index: 2;
   inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 9px 12px;
   border: 1px solid var(--accent);
   border-radius: 10px;
@@ -54,6 +57,8 @@ main {
   overflow-wrap: anywhere;
   pointer-events: none;
 }
+.discovery-icons { display: flex; flex-wrap: wrap; gap: 4px; max-width: 45%; }
+.discovery-icons img { width: 28px; height: 21px; object-fit: contain; border-radius: 2px; }
 .discovery-flight {
   position: fixed;
   z-index: 11;

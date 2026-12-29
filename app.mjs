@@ -1,4 +1,4 @@
-import {playEffect} from './audio.mjs?v=4';
+import {playEffect} from './audio.mjs?v=5';
 
 const board = document.querySelector('#board');
 const search = document.querySelector('#search');
@@ -252,32 +252,57 @@ function revealCombination(result, sourceKey, targetKey, drop) {
 }
 
 function showDiscoveries(discovered) {
+  const icons = document.createElement('span');
+  icons.className = 'discovery-icons';
+  for (const tile of discovered) icons.append(tile.button.querySelector('img').cloneNode());
   const names = discovered.map(tile => countries.get(tile.key).name);
-  discoveryNotice.textContent = `Discovered ${names.join(' · ')}`;
+  const caption = document.createElement('span');
+  caption.textContent = `Discovered ${names.join(' · ')}`;
+  discoveryNotice.replaceChildren(icons, caption);
   discoveryNotice.hidden = false;
   clearTimeout(discoveryTimer);
-  discoveryTimer = setTimeout(() => { discoveryNotice.hidden = true; }, 2800);
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const animation of discoveryNotice.getAnimations()) animation.cancel();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    discoveryTimer = setTimeout(() => { discoveryNotice.hidden = true; }, 2800);
+    return;
+  }
 
-  const destination = discoveryNotice.getBoundingClientRect();
   const bounds = board.getBoundingClientRect();
+  const delay = 260;
+  const duration = 480;
   for (const [index, tile] of discovered.entries()) {
-    const flag = tile.button.querySelector('img').cloneNode();
+    const icon = icons.children[index];
+    const destination = icon.getBoundingClientRect();
+    const x = bounds.left + tile.x * board.clientWidth;
+    const y = bounds.top + tile.y * board.clientHeight;
+    const dx = destination.left + destination.width / 2 - x;
+    const dy = destination.top + destination.height / 2 - y;
+    const flag = icon.cloneNode();
     flag.className = 'discovery-flight';
     flag.setAttribute('aria-hidden', 'true');
-    flag.style.left = `${bounds.left + tile.x * board.clientWidth}px`;
-    flag.style.top = `${bounds.top + tile.y * board.clientHeight}px`;
+    flag.style.left = `${x}px`;
+    flag.style.top = `${y}px`;
     document.body.append(flag);
-    const dx = destination.left + destination.width / 2 - parseFloat(flag.style.left);
-    const dy = destination.top + destination.height / 2 - parseFloat(flag.style.top);
     const flight = flag.animate([
-      {transform: 'translate(0, 0) scale(.9)', opacity: 0},
-      {transform: 'translate(0, -5px) scale(1)', opacity: 1, offset: .14},
-      {transform: `translate(${dx * .55}px, ${dy * .55 - 18}px) scale(.68)`, opacity: 1, offset: .58},
-      {transform: `translate(${dx}px, ${dy}px) scale(.3)`, opacity: 0}
-    ], {delay: 230 + Math.min(index, 4) * 60, duration: 540, easing: 'cubic-bezier(.3, 0, .3, 1)', fill: 'backwards'});
+      {transform: 'translate(0, 0) scale(1)'},
+      {transform: `translate(${dx}px, ${dy}px) scale(.35)`}
+    ], {delay, duration, easing: 'cubic-bezier(.42, 0, .18, 1)', fill: 'backwards'});
+    const fade = flag.animate([
+      {opacity: 0},
+      {opacity: 1, offset: .16},
+      {opacity: 1, offset: .9},
+      {opacity: 0}
+    ], {delay, duration, fill: 'backwards'});
     flight.finished.then(() => flag.remove(), () => flag.remove());
+    fade.finished.catch(() => {});
   }
+  const notice = discoveryNotice.animate([
+    {opacity: 0},
+    {opacity: 1, offset: .06},
+    {opacity: 1, offset: .92},
+    {opacity: 0}
+  ], {delay: delay + duration - 75, duration: 2600, fill: 'both'});
+  notice.finished.then(() => { discoveryNotice.hidden = true; }, () => {});
 }
 
 function combine(source, target, sourceKey, drop) {
