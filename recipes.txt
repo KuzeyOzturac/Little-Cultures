@@ -146,3 +146,4 @@ Canada + Ireland = Newfoundland
 Canada + Scotland = Nova Scotia
 Ukraine + Israel = Crimea
 Russia + Israel = JAO
+USA + Mexico = Texas + California
