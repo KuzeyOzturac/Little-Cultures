@@ -144,3 +144,5 @@ Afghanistan + Pakistan = Punjab
 India + Pakistan = Punjab
 Canada + Ireland = Newfoundland
 Canada + Scotland = Nova Scotia
+Ukraine + Israel = Crimea
+Russia + Israel = JAO
