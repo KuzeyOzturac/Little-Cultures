@@ -142,3 +142,5 @@ Iran + Iraq = KRI
 Saudi Arabia + India = Pakistan + Bangladesh
 Afghanistan + Pakistan = Punjab
 India + Pakistan = Punjab
+Canada + Ireland = Newfoundland
+Canada + Scotland = Nova Scotia
