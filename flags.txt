@@ -308,3 +308,6 @@ Basque Country | https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_o
 Newfoundland | https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Newfoundland_Tricolour.svg/330px-Newfoundland_Tricolour.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail | 
 Nova Scotia | https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Nova_Scotia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original |
 Jewish Autonomous Oblast | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_the_Jewish_Autonomous_Oblast.svg/3840px-Flag_of_the_Jewish_Autonomous_Oblast.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:JAO, alias:Birobidzhan, alias:Birobijan
+Texas | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Texas.svg/3840px-Flag_of_Texas.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+California | https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flag_of_California.svg/3840px-Flag_of_California.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
+Hawaii | https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_Hawaii.svg/3840px-Flag_of_Hawaii.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail |
