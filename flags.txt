@@ -305,3 +305,5 @@ Latakia | https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Alawite_Flag.
 KRI | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kurdistan.svg/3840px-Flag_of_Kurdistan.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail | alias:Kurdistan Region
 Punjab | https://upload.wikimedia.org/wikipedia/commons/d/d7/Flag-of-Khalistan.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original | alias:Khalistan, alias:Sikh
 Basque Country | https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_the_Basque_Country.svg/1280px-Flag_of_the_Basque_Country.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail | alias:Basque, alias:Euskadi
+Newfoundland | https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Newfoundland_Tricolour.svg/330px-Newfoundland_Tricolour.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail | 
+Nova Scotia | https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Nova_Scotia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original |
